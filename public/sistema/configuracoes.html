@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configurações - Equipe Gaditas</title>
+<link rel="icon" type="image/png" href="logo-gaditas.png">
+<link rel="apple-touch-icon" href="logo-gaditas.png">
+<meta name="theme-color" content="#050505">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #cc0000; --primary-hover: #ff0000; --bg: #0a0a0a; --sidebar-bg: #1a1a1a; --card-bg: #1a1a1a; --text: #ffffff; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; }
+        body { background-color: var(--bg); color: var(--text); display: flex; min-height: 100vh; }
+        .sidebar { width: 250px; background-color: var(--sidebar-bg); border-right: 2px solid var(--primary); padding: 20px 0; display: flex; flex-direction: column; position: sticky; top: 0; height: 100vh; }
+        .sidebar h2 { text-align: center; color: #ffffff; margin-bottom: 30px; text-transform: uppercase; font-size: 20px; font-weight: 900; }
+        .sidebar h2 span { color: var(--primary); }
+        .menu { flex: 1; }
+        .menu a { display: block; padding: 15px 25px; color: #cccccc; text-decoration: none; transition: 0.3s; border-left: 4px solid transparent; font-weight: 500; font-size: 14px; }
+        .menu a:hover, .menu a.ativa { background-color: #2a2a2a; color: #ffffff; border-left: 4px solid var(--primary); }
+        .conteudo-principal { flex: 1; padding: 40px; overflow-y: auto; }
+        h1 { margin-bottom: 30px; text-transform: uppercase; letter-spacing: 1px; font-weight: 800; }
+        .config-card { background-color: var(--card-bg); padding: 30px; border-radius: 8px; border-top: 3px solid var(--primary); max-width: 800px; box-shadow: 0 4px 15px rgba(0,0,0,0.5); margin-bottom: 30px; }
+        .info-grupo { margin-bottom: 25px; border-bottom: 1px solid #333; padding-bottom: 15px; }
+        .info-grupo label { display: block; color: var(--primary); font-weight: bold; font-size: 11px; text-transform: uppercase; margin-bottom: 5px; }
+        .info-grupo p { font-size: 18px; color: #fff; }
+        .btn-acao { background-color: #333; color: white; border: none; padding: 12px 20px; border-radius: 5px; cursor: pointer; font-weight: bold; transition: 0.3s; text-transform: uppercase; font-size: 11px; border: 1px solid #444; }
+        .btn-acao:hover { background-color: #444; border-color: var(--primary); }
+        .btn-importante { background-color: var(--primary); border: none; }
+        .btn-importante:hover { background-color: var(--primary-hover); }
+        .badge-geral { background-color: #ffc107; color: #000; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: bold; margin-left: 10px; }
+    </style>
+<link rel="stylesheet" href="gaditas-2027.css">
+<link rel="stylesheet" href="gaditas-pro.css">
+<script>document.documentElement.style.visibility="hidden"</script>
+<script type="module" src="auth-guard.js"></script>
+</head>
+<body>
+
+   <div class="sidebar">
+    <h2>EQUIPE <span>GADITAS</span></h2>
+    <div class="menu">
+        <a href="painel.html">Visão Geral</a>
+        <a href="aprovar-aluno.html">Aprovar Alunos</a>
+        <a href="lista-alunos.html">Lista de Alunos</a>
+        <a href="financeiro.html">💰 Financeiro</a>
+        <a href="relatorios.html">📊 Relatórios</a>
+        <a href="estoque.html">📦 Estoque</a>
+        <a href="graduacoes.html">🥋 Graduações</a>
+        <a href="chamada.html">📝 Chamada Digital</a>
+        <a href="documentos.html">📁 Pasta Digital</a>
+        <a href="#" id="btn-sair">Sair</a>
+    </div>
+</div>
+    <div class="conteudo-principal">
+        <h1>Configurações de Perfil</h1>
+
+        <div class="config-card">
+            <div class="info-grupo">
+                <label>Nome do Usuário</label>
+                <p id="display-nome">Buscando informações...</p>
+            </div>
+            <div class="info-grupo">
+                <label>Unidade de Atuação</label>
+                <p id="display-ct">Buscando informações...</p>
+            </div>
+            <div class="info-grupo">
+                <label>Segurança</label>
+                <p>Firebase Auth Protegido <span id="badge-admin"></span></p>
+            </div>
+            <div style="margin-top: 20px; display: flex; gap: 10px;">
+                <button class="btn-acao btn-importante" id="btn-reset-senha">Solicitar Troca de Senha</button>
+                <button class="btn-acao" onclick="location.reload()">Sincronizar</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { auth, db } from './firebase-config.js';
+        
+        import { doc, getDoc } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-firestore.js";
+        import { onAuthStateChanged, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-auth.js";
+
+        
+        
+        
+        
+
+        onAuthStateChanged(auth, async (user) => {
+            if (user) {
+                try {
+                    // Busca em administradores primeiro
+                    let userSnap = await getDoc(doc(db, "administradores", user.uid));
+                    let isAdmin = true;
+
+                    if (!userSnap.exists()) {
+                        // Se não for admin, busca em professores
+                        userSnap = await getDoc(doc(db, "professores", user.uid));
+                        isAdmin = false;
+                    }
+
+                    if (userSnap.exists()) {
+                        const dados = userSnap.data();
+                        
+                        // Preenche os dados na tela
+                        document.getElementById('display-nome').innerText = dados.nome || "Não definido";
+                        
+                        const unidade = isAdmin ? "ACESSO GERAL (Administrador)" : (dados.ct || "Unidade não definida");
+                        document.getElementById('display-ct').innerText = unidade;
+
+                        if (isAdmin) {
+                            document.getElementById('badge-admin').innerHTML = '<span class="badge-geral">ADMIN GERAL</span>';
+                        } else {
+                            // Esconde menus de gestão para quem não é admin
+                            if(document.getElementById('menu-prof')) document.getElementById('menu-prof').style.display = 'none';
+                            if(document.getElementById('menu-cts')) document.getElementById('menu-cts').style.display = 'none';
+                        }
+
+                        // Atualiza o cache local para garantir sincronia
+                        localStorage.setItem("ct_professor", isAdmin ? "GERAL" : dados.ct);
+                        localStorage.setItem("nome_professor", dados.nome);
+
+                    } else {
+                        console.error("Usuário não encontrado nas coleções do banco.");
+                    }
+                } catch (e) {
+                    console.error("Erro ao carregar perfil:", e);
+                }
+            } else {
+                window.location.href = "login.html";
+            }
+        });
+
+        // Função de Reset de Senha via E-mail
+        document.getElementById('btn-reset-senha').onclick = async () => {
+            const user = auth.currentUser;
+            if (user && user.email) {
+                if (confirm(`Deseja receber um e-mail para redefinir sua senha no endereço: ${user.email}?`)) {
+                    try {
+                        await sendPasswordResetEmail(auth, user.email);
+                        alert("E-mail de redefinição enviado com sucesso! Verifique sua caixa de entrada.");
+                    } catch (e) {
+                        alert("Erro ao enviar e-mail: " + e.message);
+                    }
+                }
+            }
+        };
+
+        document.getElementById("btn-sair").onclick = () => { localStorage.clear(); window.location.href="login.html"; };
+    </script>
+
+<script src="areas-2027.js" defer></script>
+<script src="carregando.js"></script>
+</body>
+</html>

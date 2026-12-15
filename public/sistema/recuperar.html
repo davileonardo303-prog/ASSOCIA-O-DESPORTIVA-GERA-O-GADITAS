@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recuperar Senha - Equipe Gaditas</title>
+<link rel="icon" type="image/png" href="logo-gaditas.png">
+<link rel="apple-touch-icon" href="logo-gaditas.png">
+<meta name="theme-color" content="#050505">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="gaditas-2027.css">
+<link rel="stylesheet" href="gaditas-pro.css">
+</head>
+<body>
+<main style="max-width:520px;margin:8vh auto;padding:24px">
+  <div class="glass-card">
+    <h1>Recuperar senha</h1>
+    <p>Informe o e-mail cadastrado. Você receberá um link oficial do Firebase para criar uma nova senha.</p>
+    <form id="form-recuperar">
+      <label for="email">E-mail</label>
+      <input id="email" type="email" required autocomplete="email" style="width:100%;padding:14px;margin:8px 0 16px">
+      <button type="submit" style="width:100%;padding:14px;font-weight:800">Enviar link de recuperação</button>
+    </form>
+    <p id="msg" role="status" aria-live="polite"></p>
+    <p><a href="login.html">Voltar ao login da equipe</a> · <a href="aluno-login.html">Área do aluno</a></p>
+  </div>
+</main>
+<script type="module">
+import { auth } from './firebase-config.js';
+import { sendPasswordResetEmail } from 'https://www.gstatic.com/firebasejs/12.10.0/firebase-auth.js';
+document.getElementById('form-recuperar').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const msg = document.getElementById('msg');
+  try {
+    await sendPasswordResetEmail(auth, document.getElementById('email').value.trim());
+    msg.textContent = 'Se o e-mail estiver cadastrado, o link de recuperação foi enviado. Verifique também o spam.';
+  } catch (_) {
+    msg.textContent = 'Não foi possível enviar agora. Confira o e-mail e tente novamente.';
+  }
+});
+</script>
+<script src="carregando.js"></script>
+</body>
+</html>

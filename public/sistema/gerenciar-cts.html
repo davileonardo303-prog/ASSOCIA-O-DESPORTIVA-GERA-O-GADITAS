@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerenciar Unidades - Equipe Gaditas</title>
+<link rel="icon" type="image/png" href="logo-gaditas.png">
+<link rel="apple-touch-icon" href="logo-gaditas.png">
+<meta name="theme-color" content="#050505">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #cc0000; --bg: #0a0a0a; --card: #1a1a1a; --text: #ffffff; --green: #00ff88; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; }
+        body { background-color: var(--bg); color: var(--text); display: flex; min-height: 100vh; }
+        
+        /* Sidebar */
+        .sidebar { width: 250px; background-color: #111; border-right: 2px solid var(--primary); padding: 20px 0; position: sticky; top: 0; height: 100vh; }
+        .sidebar h2 { text-align: center; color: #fff; margin-bottom: 30px; text-transform: uppercase; font-size: 18px; font-weight: 900; }
+        .sidebar h2 span { color: var(--primary); }
+        .menu a { display: block; padding: 15px 25px; color: #ccc; text-decoration: none; border-left: 4px solid transparent; transition: 0.3s; font-size: 13px; }
+        .menu a:hover, .menu a.ativa { background: #222; border-left-color: var(--primary); color: #fff; }
+
+        .conteudo { flex: 1; padding: 40px; }
+        .header-box { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+        
+        .grid { display: grid; grid-template-columns: 1fr 2fr; gap: 30px; }
+        
+        /* Card de Cadastro */
+        .card-form { background: var(--card); padding: 30px; border-radius: 15px; border-top: 4px solid var(--primary); height: fit-content; }
+        .card-form h3 { margin-bottom: 20px; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; }
+        
+        input, select { width: 100%; padding: 12px; margin-bottom: 15px; background: #000; border: 1px solid #333; color: #fff; border-radius: 6px; outline: none; }
+        .btn-salvar { width: 100%; padding: 15px; background: var(--primary); color: #fff; border: none; border-radius: 6px; font-weight: 900; cursor: pointer; text-transform: uppercase; transition: 0.3s; }
+        .btn-salvar:hover { background: #ff0000; transform: translateY(-2px); }
+
+        /* Lista de Unidades */
+        .unidades-lista { background: var(--card); padding: 30px; border-radius: 15px; }
+        table { width: 100%; border-collapse: collapse; }
+        th { text-align: left; padding: 12px; border-bottom: 2px solid #333; color: var(--primary); font-size: 11px; text-transform: uppercase; }
+        td { padding: 15px 12px; border-bottom: 1px solid #222; font-size: 14px; }
+        
+        .tipo-tag { padding: 4px 8px; border-radius: 4px; font-size: 10px; font-weight: bold; text-transform: uppercase; }
+        .tag-pagante { background: rgba(0, 162, 255, 0.1); color: #00a2ff; }
+        .tag-bolsista { background: rgba(0, 255, 136, 0.1); color: var(--green); }
+
+        .btn-delete { background: none; border: 1px solid #444; color: #666; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 10px; transition: 0.3s; }
+        .btn-delete:hover { border-color: var(--primary); color: var(--primary); }
+
+        /* Modal Simples para Edição */
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 1000; justify-content: center; align-items: center; }
+        .modal-content { background: #1a1a1a; padding: 30px; border-radius: 10px; width: 400px; border-top: 4px solid var(--primary); }
+    </style>
+<link rel="stylesheet" href="gaditas-2027.css">
+<link rel="stylesheet" href="gaditas-pro.css">
+<script>document.documentElement.style.visibility="hidden"</script>
+<script type="module" src="auth-guard.js"></script>
+</head>
+<body>
+
+    <div class="sidebar">
+    <h2>EQUIPE <span>GADITAS</span></h2>
+    <div class="menu">
+        <a href="painel.html">Visão Geral</a>
+        <a href="aprovar-aluno.html">Aprovar Alunos</a>
+        <a href="lista-alunos.html">Lista de Alunos</a>
+        <a href="financeiro.html">💰 Financeiro</a>
+        <a href="relatorios.html">📊 Relatórios</a>
+        <a href="estoque.html">📦 Estoque</a>
+        <a href="graduacoes.html">🥋 Graduações</a>
+        <a href="chamada.html">📝 Chamada Digital</a>
+        <a href="documentos.html">📁 Pasta Digital</a>
+        <a href="#" id="btn-sair">Sair</a>
+    </div>
+</div>
+    <div class="conteudo">
+        <div class="header-box">
+            <h1>Gestão de <span>Unidades (CTs)</span></h1>
+        </div>
+
+        <div class="grid">
+            <div class="card-form">
+                <h3>Cadastrar Novo Polo</h3>
+                <form id="form-ct">
+                    <input type="text" id="nome-ct" placeholder="Nome da Unidade (Ex: Seropédica)" required>
+                    <select id="tipo-ct" required>
+                        <option value="pagante">Regime Pagante (Padrão)</option>
+                        <option value="bolsista">Regime Bolsista (Social)</option>
+                    </select>
+                    <button type="submit" class="btn-salvar">ADICIONAR UNIDADE</button>
+                </form>
+            </div>
+
+            <div class="unidades-lista">
+                <h3>Unidades Ativas</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nome da Unidade</th>
+                            <th>Regime</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabela-cts">
+                        </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { db, auth } from './firebase-config.js';
+        import { collection, getDocs, addDoc, doc, deleteDoc, updateDoc, Timestamp } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-firestore.js";
+
+        // Carregar Unidades
+        async function carregarCTs() {
+            const corpo = document.getElementById("tabela-cts");
+            corpo.innerHTML = "<tr><td colspan='3'>Carregando...</td></tr>";
+            
+            try {
+                const snap = await getDocs(collection(db, "unidades"));
+                corpo.innerHTML = "";
+                
+                snap.forEach(d => {
+                    const ct = d.data();
+                    const tagClass = ct.tipo === 'bolsista' ? 'tag-bolsista' : 'tag-pagante';
+                    
+                    corpo.innerHTML += `
+                        <tr>
+                            <td><strong>${ct.nome.toUpperCase()}</strong></td>
+                            <td><span class="tipo-tag ${tagClass}">${ct.tipo}</span></td>
+                            <td>
+                                <button class="btn-delete" onclick="removerCT('${d.id}')">Excluir</button>
+                            </td>
+                        </tr>
+                    `;
+                });
+            } catch (e) { console.error(e); }
+        }
+
+        // Criar Unidade
+        document.getElementById("form-ct").onsubmit = async (e) => {
+            e.preventDefault();
+            const nome = document.getElementById("nome-ct").value;
+            const tipo = document.getElementById("tipo-ct").value;
+            const btn = e.target.querySelector('button');
+
+            btn.innerText = "SALVANDO...";
+            btn.disabled = true;
+
+            try {
+                await addDoc(collection(db, "unidades"), {
+                    nome: nome.trim(),
+                    tipo: tipo,
+                    data_criacao: Timestamp.now()
+                });
+                e.target.reset();
+                carregarCTs();
+            } catch (err) { alert("Erro ao salvar unidade."); }
+            finally { 
+                btn.innerText = "ADICIONAR UNIDADE";
+                btn.disabled = false;
+            }
+        };
+
+        // Remover Unidade
+        window.removerCT = async (id) => {
+            if(confirm("ATENÇÃO: Remover esta unidade pode afetar o filtro de alunos e financeiro. Confirmar exclusão?")) {
+                await deleteDoc(doc(db, "unidades", id));
+                carregarCTs();
+            }
+        };
+
+        // Logout
+        document.getElementById("btn-sair").onclick = () => {
+            localStorage.clear();
+            window.location.href = "login.html";
+        };
+
+        // Inicialização
+        carregarCTs();
+    </script>
+
+<script src="areas-2027.js" defer></script>
+<script src="carregando.js"></script>
+</body>
+</html>

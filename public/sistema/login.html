@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Equipe Gaditas</title>
+<link rel="icon" type="image/png" href="logo-gaditas.png">
+<link rel="apple-touch-icon" href="logo-gaditas.png">
+<meta name="theme-color" content="#050505">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root { 
+            --primary: #e60000; 
+            --primary-glow: rgba(230, 0, 0, 0.6);
+            --neon-blue: #00d2ff;
+            --bg-dark: #050505; 
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; }
+
+        /* MOTORES DE ANIMAÇÃO */
+        @keyframes floatCard { 0% { transform: translateY(0px); } 50% { transform: translateY(-10px); } 100% { transform: translateY(0px); } }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes buttonPulse {
+            0% { border-color: var(--primary); box-shadow: 0 0 15px var(--primary-glow), inset 0 0 10px rgba(230,0,0,0.2); transform: scale(1); }
+            50% { border-color: #ff0000; box-shadow: 0 0 30px rgba(255,0,0,0.7), inset 0 0 15px rgba(255,0,0,0.4); transform: scale(1.02); }
+            100% { border-color: var(--primary); box-shadow: 0 0 15px var(--primary-glow), inset 0 0 10px rgba(230,0,0,0.2); transform: scale(1); }
+        }
+
+        body { 
+            background-color: var(--bg-dark); 
+            color: #fff; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            height: 100vh; 
+            
+            /* MESMA IMAGEM DE FUNDO DA HOME */
+            background-image: url('ringue-de-boxe-vermelho-em-um-palco_438099-44713.avif');
+            background-size: cover; 
+            background-position: center center; 
+            background-repeat: no-repeat;
+        }
+
+        /* CARD DE VIDRO ANIMADO */
+        .login-card { 
+            background: linear-gradient(145deg, rgba(20,20,20,0.85) 0%, rgba(10,10,10,0.95) 100%);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-top: 1px solid rgba(255, 255, 255, 0.15); 
+            border-bottom: 2px solid var(--neon-blue); 
+            border-radius: 20px;
+            padding: 50px 40px;
+            width: 100%; 
+            max-width: 400px; 
+            text-align: center; 
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,1), 0 0 40px rgba(230,0,0,0.15);
+            
+            animation: floatCard 6s ease-in-out infinite;
+        }
+
+        h2 { 
+            margin-bottom: 30px; 
+            text-transform: uppercase; 
+            letter-spacing: 2px;
+            font-weight: 900;
+            opacity: 0; animation: fadeInUp 0.8s ease-out forwards; animation-delay: 0.1s;
+        }
+        h2 span { color: var(--primary); filter: drop-shadow(0 0 8px var(--primary-glow)); }
+
+        input { 
+            width: 100%; 
+            background: rgba(0,0,0,0.6); 
+            border: 1px solid rgba(255,255,255,0.1); 
+            padding: 15px; 
+            border-radius: 8px; 
+            color: #fff; 
+            margin-bottom: 20px; 
+            outline: none;
+            transition: 0.3s ease;
+            font-size: 0.95rem;
+            
+            opacity: 0; animation: fadeInUp 0.8s ease-out forwards;
+        }
+        input:focus { 
+            border-color: var(--primary); 
+            box-shadow: 0 0 10px var(--primary-glow); 
+            background: rgba(0,0,0,0.8);
+        }
+        input:nth-of-type(1) { animation-delay: 0.2s; }
+        input:nth-of-type(2) { animation-delay: 0.3s; }
+
+        /* BOTÃO PREMIUM ANIMADO */
+        button { 
+            width: 100%; 
+            background: rgba(20, 0, 0, 0.5); 
+            color: #fff; 
+            border: 2px solid var(--primary); 
+            padding: 15px; 
+            border-radius: 8px; 
+            font-weight: 900; 
+            cursor: pointer; 
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); 
+            text-transform: uppercase; 
+            letter-spacing: 1px;
+            margin-top: 10px;
+            
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out forwards, buttonPulse 5s ease-in-out 1.2s infinite;
+        }
+        button:hover { 
+            background: var(--primary); 
+            box-shadow: 0 0 30px rgba(255, 0, 0, 0.9), inset 0 0 10px rgba(255,255,255,0.4); 
+            transform: translateY(-2px); 
+            color: #fff;
+            animation: none; /* Pausa o pulso */
+            opacity: 1;      /* Evita o bug de sumir */
+        }
+
+        .btn-voltar {
+            display: inline-block;
+            margin-top: 25px;
+            color: #888;
+            text-decoration: none;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            transition: 0.3s;
+            opacity: 0; animation: fadeInUp 0.8s ease-out forwards; animation-delay: 0.5s;
+        }
+        .btn-voltar:hover { color: var(--primary); }
+    </style>
+<link rel="stylesheet" href="gaditas-2027.css">
+<link rel="stylesheet" href="gaditas-pro.css">
+</head>
+<body>
+
+    <div class="login-card">
+        <h2>Painel <span>Gaditas</span></h2><p>Um único acesso para aluno, professor, ADM e mestre.</p>
+        
+        <input type="email" id="email" placeholder="E-mail">
+        <input type="password" id="password" placeholder="Sua Senha">
+        
+        <button id="btn-login" onclick="realizarLogin()">ENTRAR NO SISTEMA</button>
+        
+        <a href="index.html" class="btn-voltar">← Voltar para o site</a>
+    </div>
+
+    <script type="module">
+        import { auth, db } from './firebase-config.js';
+        
+        import { signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-auth.js";
+        import { doc, getDoc } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-firestore.js";
+
+        
+
+        
+        
+        
+
+        window.realizarLogin = async () => {
+            const email = document.getElementById("email").value;
+            const senha = document.getElementById("password").value;
+            const btn = document.getElementById("btn-login");
+
+            if(!email || !senha) return alert("Preencha todos os campos!");
+
+            btn.innerText = "VERIFICANDO...";
+            btn.style.animation = "none"; /* Para a pulsação ao clicar */
+            btn.disabled = true;
+
+            try {
+                const credencial = await signInWithEmailAndPassword(auth, email, senha);
+                const uid = credencial.user.uid;
+
+                const perfis = [["administradores","adm"],["professores","professor"],["alunos","aluno"]];
+                let dadosUser = null, perfil = null;
+                for (const [colecao,nomePerfil] of perfis) {
+                    const userDoc = await getDoc(doc(db, colecao, uid));
+                    if (userDoc.exists()) { dadosUser = userDoc.data(); perfil = nomePerfil; break; }
+                }
+                if (!perfil) throw new Error("Perfil não encontrado no sistema.");
+                localStorage.setItem("perfil_gaditas", perfil);
+                localStorage.setItem("ct_professor", dadosUser.ct || "GERAL");
+                localStorage.setItem("nome_professor", dadosUser.nome || "");
+                window.location.href = perfil === "aluno" ? "aluno-painel.html" : "painel.html";
+
+            } catch (error) {
+                alert("Falha no Login: " + error.message);
+                btn.innerText = "ENTRAR NO SISTEMA";
+                btn.disabled = false;
+            }
+        };
+    </script>
+<script src="carregando.js"></script>
+</body>
+</html>

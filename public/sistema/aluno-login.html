@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Área do Aluno - Equipe Gaditas</title>
+<link rel="icon" type="image/png" href="logo-gaditas.png">
+<link rel="apple-touch-icon" href="logo-gaditas.png">
+<meta name="theme-color" content="#050505">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root { 
+            --primary: #e60000; 
+            --primary-glow: rgba(230, 0, 0, 0.6);
+            --neon-blue: #00d2ff;
+            --bg-dark: #050505; 
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; }
+
+        @keyframes floatCard { 0% { transform: translateY(0px); } 50% { transform: translateY(-10px); } 100% { transform: translateY(0px); } }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        
+        body { 
+            background-color: var(--bg-dark); 
+            color: #fff; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            height: 100vh; 
+            background-image: url('ringue-de-boxe-vermelho-em-um-palco_438099-44713.avif');
+            background-size: cover; 
+            background-position: center; 
+            background-repeat: no-repeat;
+        }
+
+        .login-card { 
+            background: linear-gradient(145deg, rgba(20,20,20,0.85) 0%, rgba(10,10,10,0.95) 100%);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-top: 1px solid rgba(255, 255, 255, 0.15); 
+            border-bottom: 2px solid var(--neon-blue); 
+            border-radius: 20px;
+            padding: 50px 40px;
+            width: 100%; 
+            max-width: 400px; 
+            text-align: center; 
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,1), 0 0 40px rgba(230,0,0,0.15);
+            animation: floatCard 6s ease-in-out infinite;
+        }
+
+        h2 { 
+            margin-bottom: 30px; 
+            text-transform: uppercase; 
+            letter-spacing: 2px;
+            font-weight: 900;
+        }
+        h2 span { color: var(--neon-blue); filter: drop-shadow(0 0 8px rgba(0, 210, 255, 0.6)); }
+
+        input { 
+            width: 100%; 
+            background: rgba(0,0,0,0.6); 
+            border: 1px solid rgba(255,255,255,0.1); 
+            padding: 15px; 
+            border-radius: 8px; 
+            color: #fff; 
+            margin-bottom: 20px; 
+            outline: none;
+            transition: 0.3s ease;
+            font-size: 0.95rem;
+        }
+        input:focus { 
+            border-color: var(--neon-blue); 
+            box-shadow: 0 0 10px rgba(0, 210, 255, 0.5); 
+            background: rgba(0,0,0,0.8);
+        }
+
+        button { 
+            width: 100%; 
+            background: rgba(0, 20, 30, 0.5); 
+            color: #fff; 
+            border: 2px solid var(--neon-blue); 
+            padding: 15px; 
+            border-radius: 8px; 
+            font-weight: 900; 
+            cursor: pointer; 
+            transition: all 0.3s ease; 
+            text-transform: uppercase; 
+            letter-spacing: 1px;
+            margin-top: 10px;
+        }
+        button:hover { 
+            background: var(--neon-blue); 
+            color: #000;
+            box-shadow: 0 0 30px rgba(0, 210, 255, 0.9); 
+            transform: translateY(-2px); 
+        }
+
+        .btn-voltar {
+            display: inline-block;
+            margin-top: 25px;
+            color: #888;
+            text-decoration: none;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+        .btn-voltar:hover { color: var(--neon-blue); }
+    </style>
+<link rel="stylesheet" href="gaditas-2027.css">
+<link rel="stylesheet" href="gaditas-pro.css">
+</head>
+<body>
+
+    <div class="login-card">
+        <h2>Portal do <span>Aluno</span></h2>
+        
+        <input type="email" id="email-aluno" placeholder="E-mail de Acesso">
+        <input type="password" id="senha-aluno" placeholder="Sua Senha">
+        
+        <button onclick="loginAluno()">ENTRAR NA ÁREA</button>
+        
+        <a href="index.html" class="btn-voltar">← Voltar para o site</a>
+    </div>
+
+    <script>
+        function loginAluno() {
+            const email = document.getElementById("email-aluno").value;
+            const senha = document.getElementById("senha-aluno").value;
+
+            if(!email || !senha) {
+                alert("Por favor, preencha todos os campos.");
+                return;
+            }
+
+            window.location.href = "aluno-painel.html";
+        }
+    </script>
+</body>
+</html>

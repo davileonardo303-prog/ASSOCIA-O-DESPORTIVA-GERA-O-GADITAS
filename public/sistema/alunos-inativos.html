@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="UTF-8">
+    <title>Alunos Inativos - Equipe Gaditas</title>
+<link rel="icon" type="image/png" href="logo-gaditas.png">
+<link rel="apple-touch-icon" href="logo-gaditas.png">
+<meta name="theme-color" content="#050505">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #cc0000; --bg: #0a0a0a; --card: #1a1a1a; --yellow: #ffc107; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; }
+        body { background-color: var(--bg); color: #ffffff; display: flex; min-height: 100vh; }
+        
+        /* Sidebar */
+        .sidebar { width: 250px; background: #111; border-right: 2px solid var(--primary); padding: 20px 0; position: sticky; top: 0; height: 100vh; }
+        .sidebar h2 { text-align: center; color: #fff; margin-bottom: 30px; text-transform: uppercase; font-size: 18px; font-weight: 900; }
+        .sidebar h2 span { color: var(--primary); }
+        .menu a { display: block; padding: 15px 25px; color: #ccc; text-decoration: none; border-left: 4px solid transparent; transition: 0.3s; font-size: 13px; }
+        .menu a:hover, .menu a.ativa { background: #222; border-left-color: var(--primary); color: #fff; }
+
+        .conteudo { flex: 1; padding: 40px; }
+        .header-box { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+        
+        table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 12px; overflow: hidden; }
+        th { text-align: left; padding: 15px; background: #000; color: var(--primary); font-size: 11px; text-transform: uppercase; }
+        td { padding: 15px; border-bottom: 1px solid #222; font-size: 13px; }
+
+        .btn-reativar { background: var(--yellow); color: #000; border: none; padding: 8px 15px; border-radius: 5px; font-weight: 900; cursor: pointer; text-transform: uppercase; font-size: 10px; transition: 0.3s; }
+        .btn-reativar:hover { transform: scale(1.05); background: #fff; }
+        
+        .status-tag { color: #666; font-weight: 800; text-transform: uppercase; font-size: 10px; }
+    </style>
+<link rel="stylesheet" href="gaditas-2027.css">
+<link rel="stylesheet" href="gaditas-pro.css">
+<script>document.documentElement.style.visibility="hidden"</script>
+<script type="module" src="auth-guard.js"></script>
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>EQUIPE <span>GADITAS</span></h2>
+        <div class="menu">
+            <a href="painel.html">Visão Geral</a>
+            <a href="aprovar-aluno.html">Aprovar Alunos</a>
+            <a href="lista-alunos.html">Lista de Alunos</a>
+            <a href="alunos-inativos.html" class="ativa">📁 Alunos Inativos</a>
+            <a href="financeiro.html">💰 Financeiro</a>
+            <a href="#" onclick="localStorage.clear(); window.location.href='login.html'">Sair</a>
+        </div>
+    </div>
+
+    <div class="conteudo">
+        <div class="header-box">
+            <h1>Arquivo <span>Morto</span></h1>
+            <p style="color: #666; font-size: 12px;">Alunos desativados do sistema</p>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Nome do Aluno</th>
+                    <th>Unidade</th>
+                    <th>Motivo/Status</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody id="corpo-inativos">
+                <tr><td colspan="4" style="text-align:center; padding: 20px;">Buscando registros...</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <script type="module">
+        import { db } from './firebase-config.js';
+        import { collection, getDocs, doc, updateDoc } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-firestore.js";
+
+        const ctLogado = localStorage.getItem("ct_professor") || "GERAL";
+
+        async function carregarInativos() {
+            const corpo = document.getElementById("corpo-inativos");
+            try {
+                const snap = await getDocs(collection(db, "alunos"));
+                corpo.innerHTML = "";
+                let contador = 0;
+
+                snap.forEach(d => {
+                    const a = d.data();
+                    const unidade = (a.ct || a.unidade || "").toUpperCase();
+                    
+                    if (a.status === 'inativo') {
+                        if (ctLogado === "GERAL" || unidade === ctLogado.toUpperCase()) {
+                            contador++;
+                            corpo.innerHTML += `
+                                <tr>
+                                    <td><strong>${a.nome}</strong><br><small style="color:#555">${a.email || ''}</small></td>
+                                    <td>${a.ct || a.unidade || '---'}</td>
+                                    <td><span class="status-tag">INATIVO</span></td>
+                                    <td>
+                                        <button class="btn-reativar" onclick="reativarAluno('${d.id}', '${a.nome}')">REATIVAR</button>
+                                    </td>
+                                </tr>`;
+                        }
+                    }
+                });
+
+                if (contador === 0) {
+                    corpo.innerHTML = '<tr><td colspan="4" style="text-align:center; color:#444; padding:40px;">Nenhum aluno no arquivo morto.</td></tr>';
+                }
+            } catch (e) { 
+                console.error(e);
+                corpo.innerHTML = '<tr><td colspan="4" style="text-align:center; color:red; padding:40px;">Erro ao carregar dados.</td></tr>';
+            }
+        }
+
+        window.reativarAluno = async (id, nome) => {
+            if (confirm(`Deseja reativar o aluno ${nome}?\nEle voltará para a lista de ativos.`)) {
+                try {
+                    await updateDoc(doc(db, "alunos", id), {
+                        status: 'ativo',
+                        ultimo_mes_pago: -1,
+                        ultimo_ano_pago: -1
+                    });
+                    alert("Aluno reativado com sucesso!");
+                    carregarInativos();
+                } catch (e) { 
+                    alert("Erro ao reativar."); 
+                    console.error(e);
+                }
+            }
+        };
+
+        carregarInativos();
+    </script>
+
+<script src="areas-2027.js" defer></script>
+<script src="carregando.js"></script>
+</body>
+</html>
