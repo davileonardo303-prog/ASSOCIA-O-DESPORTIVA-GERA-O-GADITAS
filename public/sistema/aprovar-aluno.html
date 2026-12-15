@@ -1,0 +1,146 @@
+<!DOCTYPE html>  
+<html lang="pt-BR">  
+<head>  
+  <meta charset="UTF-8">  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">  
+  <title>Aprovar Cadastros - Equipe Gaditas</title>
+<link rel="icon" type="image/png" href="logo-gaditas.png">
+<link rel="apple-touch-icon" href="logo-gaditas.png">
+<meta name="theme-color" content="#050505">  
+  
+  <link rel="stylesheet" href="dashboard.css">
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <script src="componentes.js"></script> 
+
+  <style>
+    :root { --primary: #cc0000; --bg: #050505; --card: #111; --green: #00ff88; --blue: #0077ff; --text-muted: #888; }
+    body { background: var(--bg); color: white; font-family: 'Montserrat', sans-serif; margin: 0; }
+    .conteudo { padding: 30px; margin-left: 250px; }
+    .header-top { margin-bottom: 30px; }
+    .card-pendente { 
+        background: var(--card); 
+        padding: 20px; 
+        border-radius: 12px; 
+        border: 1px solid #222; 
+        margin-bottom: 15px; 
+        display: flex; 
+        justify-content: space-between; 
+        align-items: center; 
+    }
+    .info-aluno h3 { margin: 0; text-transform: uppercase; font-weight: 900; letter-spacing: 1px; display: flex; align-items: center; gap: 10px; }
+    .info-aluno p { margin: 5px 0 0; color: var(--text-muted); font-size: 12px; }
+    .badge { background: var(--primary); padding: 2px 6px; border-radius: 4px; font-size: 10px; text-transform: uppercase; }
+    .badge-professor { background: var(--blue); }
+    .btn-aprovar { background: var(--green); color: #000; border: none; padding: 10px 20px; border-radius: 6px; font-weight: 900; cursor: pointer; transition: 0.3s; }
+    .btn-recusar { background: transparent; color: var(--primary); border: 1px solid var(--primary); padding: 10px 20px; border-radius: 6px; font-weight: 900; cursor: pointer; margin-left: 10px; }
+    .btn-aprovar:hover { transform: scale(1.05); background: #fff; }
+  </style>
+<link rel="stylesheet" href="gaditas-2027.css">
+<link rel="stylesheet" href="gaditas-pro.css">
+<script>document.documentElement.style.visibility="hidden"</script>
+<script type="module" src="auth-guard.js"></script>
+</head>  
+<body>  
+  
+  <sidebar-gaditas></sidebar-gaditas>
+  
+  <div class="conteudo">  
+    <div class="header-top">  
+      <h1>Novas <span>Solicitações</span></h1>  
+      <p style="color: var(--text-muted); font-size: 13px;">Aprove novos guerreiros ou professores para liberar o acesso ao painel.</p>
+    </div>
+
+    <div id="lista-pendentes">
+       <p id="msg-carregando" style="color: var(--text-muted);">Buscando cadastros pendentes...</p>
+    </div>
+  </div>  
+
+  <script type="module">
+    import { db } from './firebase-config.js';
+    import { collection, getDocs, doc, updateDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-firestore.js";
+
+    const ctLogado = localStorage.getItem("ct_professor") || "GERAL";
+
+    async function carregarPendentes() {
+      const container = document.getElementById('lista-pendentes');
+      
+      try {
+        const [snapAlunos, snapProf] = await Promise.all([
+          getDocs(collection(db, "alunos")),
+          getDocs(collection(db, "professores"))
+        ]);
+
+        container.innerHTML = "";
+        let encontrou = false;
+
+        function processarDocumentos(snap, tipoColecao, tipoTexto) {
+          snap.forEach(d => {
+            const user = d.data();
+            const unidadeUser = (user.ct || "").toUpperCase();
+            const isPendente = user.status === "pendente" || user.aprovado === false;
+
+            if (isPendente) {
+              if (ctLogado === "GERAL" || unidadeUser === ctLogado.toUpperCase()) {
+                encontrou = true;
+                const badgeClass = tipoColecao === "professores" ? "badge badge-professor" : "badge";
+                
+                container.innerHTML += `
+                  <div class="card-pendente">
+                    <div class="info-aluno">
+                      <h3>${user.nome || "Sem Nome"} <span class="${badgeClass}">${tipoTexto}</span></h3>
+                      <p>E-MAIL: ${user.email || 'N/A'} | UNIDADE: ${user.ct || 'N/A'} | WHATSAPP: ${user.telefone || 'N/A'}</p>
+                    </div>
+                    <div>
+                      <button class="btn-aprovar" onclick="gerenciarStatus('${tipoColecao}', '${d.id}', 'ativo', '${user.nome || "Usuário"}')">APROVAR</button>
+                      <button class="btn-recusar" onclick="gerenciarStatus('${tipoColecao}', '${d.id}', 'deletar', '${user.nome || "Usuário"}')">RECUSAR</button>
+                    </div>
+                  </div>
+                `;
+              }
+            }
+          });
+        }
+
+        processarDocumentos(snapAlunos, "alunos", "Aluno");
+        processarDocumentos(snapProf, "professores", "Professor");
+
+        if (!encontrou) {
+          container.innerHTML = "<p style='color: var(--text-muted); padding: 40px; text-align: center;'>Não há novos cadastros para aprovação.</p>";
+        }
+      } catch (e) {
+        console.error(e);
+        container.innerHTML = "<p style='color: var(--primary);'>Erro ao carregar dados.</p>";
+      }
+    }
+
+    window.gerenciarStatus = async (colecao, id, acao, nome) => {
+      try {
+        if (acao === 'ativo') {
+          if (confirm(`Deseja aprovar o acesso de ${nome}?`)) {
+            await updateDoc(doc(db, colecao, id), { 
+                status: 'ativo',
+                aprovado: true 
+            });
+            alert("Cadastro aprovado com sucesso!");
+            carregarPendentes();
+          }
+        } else {
+          if (confirm(`Deseja RECUSAR e EXCLUIR o cadastro de ${nome}?`)) {
+            await deleteDoc(doc(db, colecao, id));
+            alert("Cadastro removido.");
+            carregarPendentes();
+          }
+        }
+      } catch (e) {
+        console.error(e);
+        alert("Erro ao processar solicitação.");
+      }
+    };
+
+    carregarPendentes();
+  </script>
+
+<script src="areas-2027.js" defer></script>
+<script src="carregando.js"></script>
+</body>  
+</html>

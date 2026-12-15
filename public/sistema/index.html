@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Equipe Gaditas - CT de Elite</title>
+<meta name="description" content="Equipe Gaditas Fight Team — Muay Thai, Luta Livre e MMA no Rio de Janeiro. Unidades em Campo Grande, Bangu e Seropédica.">
+<link rel="icon" type="image/png" href="logo-gaditas.png">
+<link rel="apple-touch-icon" href="logo-gaditas.png">
+<meta name="theme-color" content="#050505">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Equipe Gaditas">
+<meta property="og:title" content="Equipe Gaditas - CT de Elite">
+<meta property="og:description" content="Equipe Gaditas Fight Team — Muay Thai, Luta Livre e MMA no Rio de Janeiro. Unidades em Campo Grande, Bangu e Seropédica.">
+<meta property="og:url" content="https://equipe-gaditas.vercel.app/">
+<meta property="og:image" content="https://equipe-gaditas.vercel.app/logo-gaditas.png">
+<meta name="twitter:card" content="summary">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;800;900&display=swap" rel="stylesheet">
+    <style>
+        /* Variáveis de Cores */
+        :root { 
+            --primary: #e60000; 
+            --primary-glow: rgba(230, 0, 0, 0.6);
+            --neon-blue: #00d2ff;
+            --bg-dark: #050505; 
+            --text: #ffffff; 
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; }
+        
+        /* --- MOTORES DE ANIMAÇÃO (KEYFRAMES) --- */
+        
+        @keyframes floatCard {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-12px); }
+            100% { transform: translateY(0px); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes neonPulse {
+            from { filter: drop-shadow(0 0 10px var(--primary-glow)); }
+            to { filter: drop-shadow(0 0 25px rgba(255, 0, 0, 0.9)); }
+        }
+
+        @keyframes buttonPulse {
+            0% {
+                border-color: var(--primary);
+                box-shadow: 0 0 15px var(--primary-glow), inset 0 0 10px rgba(230, 0, 0, 0.2);
+                transform: scale(1);
+            }
+            50% {
+                border-color: #ff0000;
+                box-shadow: 0 0 35px rgba(255, 0, 0, 0.7), inset 0 0 15px rgba(255, 0, 0, 0.4);
+                transform: scale(1.02);
+            }
+            100% {
+                border-color: var(--primary);
+                box-shadow: 0 0 15px var(--primary-glow), inset 0 0 10px rgba(230, 0, 0, 0.2);
+                transform: scale(1);
+            }
+        }
+        /* --------------------------------------- */
+
+        body { 
+            background-color: var(--bg-dark); 
+            color: var(--text); 
+            overflow-x: hidden; 
+            line-height: 1.6;
+
+            background-image: url('ringue-de-boxe-vermelho-em-um-palco_438099-44713.avif');
+            background-size: cover; 
+            background-position: center center; 
+            background-attachment: fixed; 
+            background-repeat: no-repeat;
+        }
+        
+        /* Header Transparente */
+        header { 
+            background: rgba(0, 0, 0, 0.7); 
+            backdrop-filter: blur(10px);
+            padding: 15px 5%; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            border-bottom: 1px solid rgba(230, 0, 0, 0.2);
+            position: sticky; top: 0; z-index: 1000;
+        }
+        .logo { font-weight: 900; text-transform: uppercase; font-size: 1.4rem; letter-spacing: 1px; }
+        .logo span { color: var(--primary); text-shadow: 0 0 10px var(--primary-glow); }
+
+        /* Navegação */
+        .nav-menu { display: flex; align-items: center; list-style: none; gap: 20px; }
+        .nav-menu a { color: #ccc; text-decoration: none; font-weight: 700; font-size: 0.8rem; text-transform: uppercase; transition: 0.3s; }
+        .nav-menu a:hover { color: #fff; text-shadow: 0 0 8px rgba(255,255,255,0.8); }
+
+        .btn-portal-aluno {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 8px 15px;
+            border-radius: 6px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .btn-portal-aluno:hover { background: rgba(255, 255, 255, 0.1); border-color: rgba(255,255,255,0.3); }
+        
+        .btn-portal-admin {
+            color: var(--primary) !important;
+            border-left: 2px solid var(--primary);
+            padding-left: 15px; margin-left: 5px;
+            text-shadow: 0 0 10px var(--primary-glow);
+        }
+
+        /* Hero Section */
+        .hero { 
+            min-height: calc(100vh - 80px); 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            padding: 40px 20px;
+        }
+
+        /* Painel 3D Glassmorphism ANIMADO */
+        .hero-glass-card {
+            background: linear-gradient(145deg, rgba(20,20,20,0.8) 0%, rgba(10,10,10,0.9) 100%);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-top: 1px solid rgba(255, 255, 255, 0.15); 
+            border-bottom: 2px solid var(--neon-blue); 
+            border-radius: 20px;
+            padding: 60px 40px;
+            text-align: center;
+            max-width: 800px;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,1), 0 0 40px rgba(230,0,0,0.15);
+            position: relative;
+            
+            animation: floatCard 6s ease-in-out infinite;
+        }
+
+        /* Tipografia Animada na Entrada */
+        .hero h1 { 
+            font-size: clamp(2rem, 4.5vw, 3.8rem); 
+            font-weight: 900; 
+            line-height: 1.1; 
+            letter-spacing: -1px;
+            color: #fff;
+            text-transform: uppercase;
+            
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out forwards;
+            animation-delay: 0.2s; 
+        }
+        .hero h1 span { 
+            background: linear-gradient(180deg, #ff4d4d 0%, #cc0000 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            
+            animation: neonPulse 2s infinite alternate;
+        }
+        
+        .hero p { 
+            color: #a0a0a0; max-width: 600px; margin: 25px auto 40px; font-size: 1.15rem; font-weight: 300; 
+            
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out forwards;
+            animation-delay: 0.5s; 
+        }
+
+        /* Botão Magnético Neon */
+        .btn-primario { 
+            background: rgba(20, 0, 0, 0.5); 
+            color: #fff; 
+            padding: 16px 45px; 
+            text-decoration: none; 
+            border-radius: 50px; 
+            font-weight: 900; 
+            text-transform: uppercase; 
+            letter-spacing: 1px;
+            border: 2px solid var(--primary);
+            box-shadow: 0 0 15px var(--primary-glow), inset 0 0 15px var(--primary-glow);
+            display: inline-block;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out forwards,
+                       buttonPulse 5s ease-in-out 1.6s infinite; 
+        }
+        
+        .btn-primario:hover { 
+            background: var(--primary); 
+            box-shadow: 0 0 40px rgba(255, 0, 0, 0.9), inset 0 0 10px rgba(255,255,255,0.4); 
+            transform: translateY(-3px) scale(1.05); 
+            color: #fff;
+            animation: none; 
+            opacity: 1;      
+        }
+
+        .btn-instagram { 
+            display: inline-flex; align-items: center; gap: 12px;
+            background: rgba(255,255,255,0.03); color: #ccc;
+            padding: 12px 25px; text-decoration: none; border-radius: 8px;
+            font-weight: 700; font-size: 0.9rem;
+            border: 1px solid rgba(255,255,255,0.1); transition: 0.3s ease;
+        }
+        .btn-instagram:hover { border-color: #fff; color: #fff; background: rgba(255,255,255,0.1); }
+        .insta-icon { width: 24px; height: 24px; object-fit: contain; filter: grayscale(1) brightness(1.5); transition: 0.3s; }
+        .btn-instagram:hover .insta-icon { filter: grayscale(0); }
+
+        /* Footer Transparente */
+        footer { 
+            background: rgba(0, 0, 0, 0.8); 
+            padding: 60px 20px; text-align: center; 
+            border-top: 1px solid rgba(255,255,255,0.05); margin-top: 50px; position: relative; z-index: 10;
+        }
+    </style>
+<link rel="stylesheet" href="gaditas-2027.css">
+<link rel="stylesheet" href="gaditas-pro.css">
+<link rel="stylesheet" href="super-gaditas.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">EQUIPE <span>GADITAS</span></div>
+        <nav>
+            <ul class="nav-menu">
+                <li><a href="index.html">Início</a></li>
+                <li><a href="sobre.html">Sobre o CT</a> <a href="associacao.html">ASSOCIAÇÃO</a></li>
+                <li><a href="sobre.html#historia">História</a></li>
+                <li><a href="galeria.html">Galeria</a></li>
+                <li><a href="loja.html">Loja</a></li>
+                <li><a href="cadastro-aluno.html">Matricule-se</a></li>
+                <li><a href="acessos.html">Acessos</a></li>
+                <li><a href="aluno-login.html" class="btn-portal-aluno">Área do Aluno</a></li>
+                <li><a href="login.html" class="btn-portal-admin">Professor</a></li>
+                <li><a href="painel.html" class="btn-portal-admin">ADM</a></li>
+                <li><a href="login.html" class="btn-portal-admin">Mestre</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-glass-card">
+            <img src="logo-gaditas.png" alt="Logo Equipe Gaditas" class="logo-img">
+            <span class="hero-kicker">Campo Grande · Bangu · Seropédica</span>
+            <h1>FORJE SUA MELHOR VERSÃO NA <br><span>EQUIPE GADITAS</span></h1>
+            <p>Luta Livre, Muay Thai e MMA sob a liderança do Mestre Daniel. Unidades em Campo Grande, Bangu e Seropédica.</p>
+            <div class="hero-ctas"><a href="cadastro-aluno.html" class="btn-primario">Matricule-se Agora</a><button type="button" class="btn-aula-gratis" data-gaditas-aula>Aula Experimental Grátis</button></div>
+            <div class="hero-modalidades">
+                <div><strong>Muay Thai</strong><small>Arte das oito armas</small></div>
+                <div><strong>Luta Livre</strong><small>Grappling e chão</small></div>
+                <div><strong>MMA</strong><small>Artes marciais mistas</small></div>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="secao-fotos" id="historia">
+        <h2>Nossa <span>História</span></h2>
+        <div class="mestre-box">
+            <img src="MESTRE%20DANIEL.jpg" alt="Mestre Daniel, líder da Equipe Gaditas" loading="lazy">
+            <div>
+                <h3>Mestre Daniel</h3>
+                <p>A Equipe Gaditas é muito mais do que um centro de treino de artes marciais; é um espaço dedicado à transformação de vidas através da disciplina, do respeito e da excelência técnica no Muay Thai, Luta Livre e MMA.</p>
+                <p>Fundada com o firme propósito de resgatar vidas e formar atletas de alto rendimento, sob a liderança do Mestre Daniel, com unidades em Campo Grande, Bangu e Seropédica.</p>
+                <p><a href="sobre.html#historia">Conheça a história completa</a></p>
+            </div>
+        </div>
+    </section>
+    <section class="secao-fotos">
+        <h2>Fotos da <span>Equipe</span></h2>
+        <div class="grade-fotos"><figure><img src="1.jpg" alt="Treino Gaditas" loading="lazy"><figcaption>Treino Gaditas</figcaption></figure>
+<figure><img src="2.jpg" alt="Treino Gaditas" loading="lazy"><figcaption>Treino Gaditas</figcaption></figure>
+<figure><img src="3.jpg" alt="Treino Gaditas" loading="lazy"><figcaption>Treino Gaditas</figcaption></figure>
+<figure><img src="4.png" alt="Equipe Gaditas" loading="lazy"><figcaption>Equipe Gaditas</figcaption></figure>
+<figure><img src="5.jpg" alt="Treino Gaditas" loading="lazy"><figcaption>Treino Gaditas</figcaption></figure>
+<figure><img src="6.jpg" alt="Treino Gaditas" loading="lazy"><figcaption>Treino Gaditas</figcaption></figure>
+<figure><img src="7.png" alt="Equipe Gaditas" loading="lazy"><figcaption>Equipe Gaditas</figcaption></figure></div>
+        <p><a href="galeria.html">Ver galeria completa</a></p>
+    </section>
+
+    <section class="super-gaditas" id="super-gaditas">
+        <p class="super-kicker">Novo · Super Gaditas</p>
+        <h2>Caminho do <span>Guerreiro</span></h2>
+        <div class="super-grid">
+            <article class="super-card"><h3>🥊 Muay Thai</h3><p>A arte das oito armas: técnica, disciplina e evolução passo a passo, do iniciante ao atleta.</p><a href="cadastro-aluno.html">Começar agora</a></article>
+            <article class="super-card"><h3>🤼 Luta Livre</h3><p>Grappling e chão com respeito, controle e superação em cada treino.</p><a href="sobre.html">Conhecer o CT</a></article>
+            <article class="super-card"><h3>🏆 MMA</h3><p>Artes marciais mistas sob a liderança do Mestre Daniel, formando atletas e cidadãos.</p><a href="sobre.html#historia">Nossa história</a></article>
+        </div>
+        <h2 style="margin-top:52px">Nossas <span>Unidades</span></h2>
+        <div class="super-grid">
+            <article class="super-card"><h3>📍 Campo Grande</h3><p>Base Gaditas na Zona Oeste do Rio de Janeiro.</p><button type="button" class="btn-aula-gratis" data-gaditas-aula>Aula Experimental Grátis</button></article>
+            <article class="super-card"><h3>📍 Bangu</h3><p>Treino, disciplina e espírito de equipe em Bangu.</p><button type="button" class="btn-aula-gratis" data-gaditas-aula>Aula Experimental Grátis</button></article>
+            <article class="super-card"><h3>📍 Seropédica</h3><p>A família Gaditas também em Seropédica.</p><button type="button" class="btn-aula-gratis" data-gaditas-aula>Aula Experimental Grátis</button></article>
+        </div>
+        <h2 style="margin-top:52px">No Instagram <span>@gaditas_fight</span></h2>
+        <p style="color:#d6d6d6;margin-top:12px">Fotos reais da equipe. Toque para ver treinos e conquistas no Instagram oficial.</p>
+        <div class="super-insta">
+            <a href="https://www.instagram.com/gaditas_fight" target="_blank" rel="noopener noreferrer"><img src="1.jpg" alt="Treino Equipe Gaditas" loading="lazy"><span>@gaditas_fight</span></a>
+            <a href="https://www.instagram.com/gaditas_fight" target="_blank" rel="noopener noreferrer"><img src="MESTRE%20DANIEL.jpg" alt="Mestre Daniel" loading="lazy"><span>Mestre Daniel</span></a>
+            <a href="https://www.instagram.com/gaditas_fight" target="_blank" rel="noopener noreferrer"><img src="5.jpg" alt="Equipe Gaditas treinando" loading="lazy"><span>@gaditas_fight</span></a>
+            <a href="https://www.instagram.com/gaditas_fight" target="_blank" rel="noopener noreferrer"><img src="6.jpg" alt="Atletas Gaditas" loading="lazy"><span>@gaditas_fight</span></a>
+        </div>
+        <div class="super-cta"><a href="cadastro-aluno.html">Matricule-se</a><a class="sec" href="https://www.instagram.com/gaditas_fight" target="_blank" rel="noopener noreferrer">Seguir no Instagram</a><a class="sec" href="galeria.html">Ver Galeria</a></div>
+    </section>
+
+    <footer>
+        <div style="margin-bottom: 30px;">
+            <p style="color: #666; margin-bottom: 20px; font-weight: 700; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 2px;">Acompanhe nossos treinos e conquistas</p>
+            <a href="https://www.instagram.com/gaditas_fight" target="_blank" rel="noopener noreferrer" class="btn-instagram">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" class="insta-icon" alt="Instagram">
+                SIGA @GADITAS_FIGHT
+            </a>
+        </div>
+        <p style="color: #333; font-size: 11px; letter-spacing: 1px;">&copy; 2027 EQUIPE GADITAS FIGHT TEAM - RIO DE JANEIRO</p>
+    </footer>
+
+    <script type="module">
+        import { auth, db } from './firebase-config.js';
+        
+
+        
+
+        try {
+            
+            console.log("Sistema Gaditas Online - Interface Animada Ativada");
+        } catch (e) {
+            console.error("Erro ao conectar ao banco:", e);
+        }
+    </script>
+<script src="bot-gaditas.js" defer></script>
+<script src="carregando.js"></script>
+<script src="anuncios.js" defer></script>
+<script src="radio-gaditas.js" defer></script>
+</body>
+</html>

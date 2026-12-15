@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galeria - Equipe Gaditas</title>
+<meta name="description" content="Equipe Gaditas Fight Team — Muay Thai, Luta Livre e MMA no Rio de Janeiro. Unidades em Campo Grande, Bangu e Seropédica.">
+<link rel="icon" type="image/png" href="logo-gaditas.png">
+<link rel="apple-touch-icon" href="logo-gaditas.png">
+<meta name="theme-color" content="#050505">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Equipe Gaditas">
+<meta property="og:title" content="Galeria - Equipe Gaditas">
+<meta property="og:description" content="Equipe Gaditas Fight Team — Muay Thai, Luta Livre e MMA no Rio de Janeiro. Unidades em Campo Grande, Bangu e Seropédica.">
+<meta property="og:url" content="https://equipe-gaditas.vercel.app/galeria">
+<meta property="og:image" content="https://equipe-gaditas.vercel.app/logo-gaditas.png">
+<meta name="twitter:card" content="summary">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root { 
+            --primary: #e60000; 
+            --primary-glow: rgba(230, 0, 0, 0.6);
+            --neon-blue: #00d2ff;
+            --bg-dark: #050505; 
+            --text: #ffffff; 
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; }
+
+        body { 
+            background-color: var(--bg-dark); 
+            color: var(--text); 
+            overflow-x: hidden; 
+            line-height: 1.6;
+            background-image: url('ringue-de-boxe-vermelho-em-um-palco_438099-44713.avif');
+            background-size: cover; 
+            background-position: center center; 
+            background-attachment: fixed; 
+            background-repeat: no-repeat;
+        }
+        
+        /* Header Transparente */
+        header { 
+            background: rgba(0, 0, 0, 0.7); 
+            backdrop-filter: blur(10px);
+            padding: 15px 5%; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            border-bottom: 1px solid rgba(230, 0, 0, 0.2);
+            position: sticky; top: 0; z-index: 1000;
+        }
+        .logo { font-weight: 900; text-transform: uppercase; font-size: 1.4rem; letter-spacing: 1px; color: #fff; text-decoration: none;}
+        .logo span { color: var(--primary); text-shadow: 0 0 10px var(--primary-glow); }
+
+        .nav-menu { display: flex; align-items: center; list-style: none; gap: 20px; }
+        .nav-menu a { color: #ccc; text-decoration: none; font-weight: 700; font-size: 0.8rem; text-transform: uppercase; transition: 0.3s; }
+        .nav-menu a:hover { color: #fff; text-shadow: 0 0 8px rgba(255,255,255,0.8); }
+
+        .btn-portal-aluno {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 8px 15px;
+            border-radius: 6px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .btn-portal-admin {
+            color: var(--primary) !important;
+            border-left: 2px solid var(--primary);
+            padding-left: 15px; margin-left: 5px;
+            text-shadow: 0 0 10px var(--primary-glow);
+        }
+
+        /* Container da Galeria */
+        .gallery-container {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        .gallery-container h2 {
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            font-weight: 900;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+        .gallery-container h2 span { color: var(--primary); text-shadow: 0 0 15px var(--primary-glow); }
+
+        .gallery-container p {
+            color: #aaa;
+            margin-bottom: 40px;
+            font-size: 1rem;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            background: linear-gradient(145deg, rgba(20,20,20,0.8) 0%, rgba(10,10,10,0.9) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.7);
+            transition: 0.3s;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(230, 0, 0, 0.3);
+        }
+
+        .gallery-img-box {
+            height: 220px;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+        }
+
+        .gallery-content {
+            padding: 20px;
+            text-align: left;
+        }
+        .gallery-content h3 { font-size: 1.1rem; margin-bottom: 8px; color: #fff; text-transform: uppercase; }
+        .gallery-content span { font-size: 0.8rem; color: var(--neon-blue); font-weight: 700; text-transform: uppercase; }
+
+        footer { 
+            background: rgba(0, 0, 0, 0.8); 
+            padding: 40px 20px; text-align: center; 
+            border-top: 1px solid rgba(255,255,255,0.05); margin-top: 80px;
+        }
+    </style>
+<link rel="stylesheet" href="gaditas-2027.css">
+<link rel="stylesheet" href="gaditas-pro.css">
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="logo">Equipe <span>Gaditas</span></a>
+        <nav>
+            <ul class="nav-menu">
+                <li><a href="index.html">Início</a></li>
+                <li><a href="sobre.html">Sobre o CT</a> <a href="associacao.html">ASSOCIAÇÃO</a></li>
+                <li><a href="sobre.html#historia">História</a></li>
+                <li><a href="galeria.html" style="color: #fff;">Galeria</a></li>
+                <li><a href="loja.html">Loja</a></li>
+                <li><a href="cadastro-aluno.html">Matricule-se</a></li>
+                <li><a href="aluno-login.html" class="btn-portal-aluno">Área do Aluno</a></li>
+                <li><a href="login.html" class="btn-portal-admin">Docente / Login</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="gallery-container">
+        <h2>Galeria de <span>Treinos e Eventos</span></h2>
+        <p>Registro dos nossos momentos de superação, graduações e campeonatos.</p>
+
+        <div class="gallery-grid" id="grid-galeria-dinamica">
+<div class="gallery-item"><div class="gallery-img-box"><img src="1.jpg" alt="Treino Gaditas" loading="lazy"></div><div class="gallery-content"><h3>Treino Gaditas</h3><span>Equipe Gaditas</span></div></div>
+<div class="gallery-item"><div class="gallery-img-box"><img src="2.jpg" alt="Treino Gaditas" loading="lazy"></div><div class="gallery-content"><h3>Treino Gaditas</h3><span>Equipe Gaditas</span></div></div>
+<div class="gallery-item"><div class="gallery-img-box"><img src="3.jpg" alt="Treino Gaditas" loading="lazy"></div><div class="gallery-content"><h3>Treino Gaditas</h3><span>Equipe Gaditas</span></div></div>
+<div class="gallery-item"><div class="gallery-img-box"><img src="4.png" alt="Equipe Gaditas" loading="lazy"></div><div class="gallery-content"><h3>Equipe Gaditas</h3><span>Equipe Gaditas</span></div></div>
+<div class="gallery-item"><div class="gallery-img-box"><img src="5.jpg" alt="Treino Gaditas" loading="lazy"></div><div class="gallery-content"><h3>Treino Gaditas</h3><span>Equipe Gaditas</span></div></div>
+<div class="gallery-item"><div class="gallery-img-box"><img src="6.jpg" alt="Treino Gaditas" loading="lazy"></div><div class="gallery-content"><h3>Treino Gaditas</h3><span>Equipe Gaditas</span></div></div>
+<div class="gallery-item"><div class="gallery-img-box"><img src="7.png" alt="Equipe Gaditas" loading="lazy"></div><div class="gallery-content"><h3>Equipe Gaditas</h3><span>Equipe Gaditas</span></div></div>
+<div class="gallery-item"><div class="gallery-img-box"><img src="MESTRE%20DANIEL.jpg" alt="Mestre Daniel" loading="lazy"></div><div class="gallery-content"><h3>Mestre Daniel</h3><span>Equipe Gaditas</span></div></div>
+<div class="gallery-item"><div class="gallery-img-box"><img src="NAEL%20PEDRA.jpg" alt="Equipe Gaditas" loading="lazy"></div><div class="gallery-content"><h3>Equipe Gaditas</h3><span>Equipe Gaditas</span></div></div>
+<div class="gallery-item"><div class="gallery-img-box"><img src="logo-gaditas.png" alt="Logo Gaditas" loading="lazy"></div><div class="gallery-content"><h3>Logo Gaditas</h3><span>Equipe Gaditas</span></div></div>
+
+        </div>
+    </div>
+
+    <footer>
+        <p style="color: #666; font-size: 11px; letter-spacing: 1px;">&copy; 2027 EQUIPE GADITAS FIGHT TEAM - RIO DE JANEIRO</p>
+    </footer>
+
+    <script type="module">
+        import { auth, db } from './firebase-config.js';
+        
+        import { collection, getDocs } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-firestore.js";
+
+        
+
+        
+        
+
+        async function carregarGaleriaFirebase() {
+            try {
+                const querySnapshot = await getDocs(collection(db, "galeria"));
+                if(!querySnapshot.empty) {
+                    const grid = document.getElementById("grid-galeria-dinamica");
+                    querySnapshot.forEach(docSnap => {
+                        const foto = docSnap.data();
+                        const item = document.createElement("div");
+                        item.className = "gallery-item";
+                        item.innerHTML = `
+                            <div class="gallery-img-box" style="background-image: url('${foto.url}'); background-size: cover; background-position: center;">${!foto.url ? 'Sem Imagem' : ''}</div>
+                            <div class="gallery-content">
+                                <h3>${foto.titulo || 'Momento Gaditas'}</h3>
+                                <span>${foto.legenda || 'Equipe Gaditas'}</span>
+                            </div>
+                        `;
+                        grid.appendChild(item);
+                    });
+                }
+            } catch (err) {
+                console.log("A usar galeria padrão estática.");
+            }
+        }
+
+        carregarGaleriaFirebase();
+    </script>
+<script src="bot-gaditas.js" defer></script>
+<script src="carregando.js"></script>
+<script src="anuncios.js" defer></script>
+<script src="radio-gaditas.js" defer></script>
+<section class="insta-box"><h2>📸 Instagram da Equipe</h2><p>Fotos e vídeos novos direto do <strong>@gaditas_fight</strong>.</p><a href="https://www.instagram.com/gaditas_fight" target="_blank" rel="noopener noreferrer">Ver no Instagram</a></section>
+</body>
+</html>

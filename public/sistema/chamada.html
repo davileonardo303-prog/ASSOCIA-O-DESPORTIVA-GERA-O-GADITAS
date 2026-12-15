@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chamada Digital - Equipe Gaditas</title>
+<link rel="icon" type="image/png" href="logo-gaditas.png">
+<link rel="apple-touch-icon" href="logo-gaditas.png">
+<meta name="theme-color" content="#050505">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #cc0000; --bg: #0a0a0a; --card: #1a1a1a; --green: #00ff88; --yellow: #f1c40f; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; }
+        body { background-color: var(--bg); color: #ffffff; display: flex; min-height: 100vh; }
+
+        /* Sidebar Padronizada */
+        .sidebar { width: 250px; background-color: #111; border-right: 2px solid var(--primary); padding: 20px 0; position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; }
+        .sidebar h2 { text-align: center; color: #ffffff; margin-bottom: 30px; text-transform: uppercase; font-size: 18px; font-weight: 900; }
+        .sidebar h2 span { color: var(--primary); }
+        .menu a { display: block; padding: 15px 25px; color: #cccccc; text-decoration: none; transition: 0.3s; font-size: 13px; font-weight: 500; border-left: 4px solid transparent; }
+        .menu a:hover, .menu a.ativa { background-color: #222; color: #ffffff; border-left-color: var(--primary); }
+
+        /* Conteúdo da Chamada */
+        .conteudo-principal { flex: 1; padding: 30px; display: flex; flex-direction: column; }
+        .header-chamada { border-bottom: 1px solid #333; padding-bottom: 15px; margin-bottom: 20px; }
+        .header-chamada h1 { text-transform: uppercase; font-weight: 900; }
+        .header-chamada span { color: var(--primary); }
+
+        .filtros { display: flex; gap: 10px; margin-bottom: 20px; }
+        select, input { flex: 1; padding: 12px; background: #111; border: 1px solid #333; color: #fff; border-radius: 8px; outline: none; }
+
+        .lista-chamada { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 15px; flex: 1; overflow-y: auto; padding-bottom: 80px; }
+        .aluno-row { background: var(--card); padding: 15px; border-radius: 12px; display: flex; align-items: center; justify-content: space-between; border: 1px solid #222; transition: 0.3s; cursor: pointer; }
+        .aluno-row.presente { border-color: var(--green); background: rgba(0, 255, 136, 0.05); }
+        
+        .aluno-info { display: flex; align-items: center; gap: 12px; }
+        .avatar { width: 35px; height: 35px; background: #333; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 12px; color: #888; }
+        .aluno-row.presente .avatar { background: var(--green); color: #000; }
+        
+        .nome-aluno { font-weight: 700; font-size: 13px; }
+        .sub-txt { font-size: 10px; color: #666; text-transform: uppercase; }
+
+        .check { width: 22px; height: 22px; border: 2px solid #444; border-radius: 50%; transition: 0.3s; position: relative; }
+        .aluno-row.presente .check { background: var(--green); border-color: var(--green); }
+        .aluno-row.presente .check::after { content: '✓'; position: absolute; left: 5px; top: -1px; color: #000; font-weight: 900; font-size: 14px; }
+
+        .btn-salvar-area { position: sticky; bottom: 0; background: var(--bg); padding: 20px 0; border-top: 1px solid #222; display: flex; justify-content: center; }
+        .btn-salvar { background: var(--primary); color: #fff; padding: 15px 60px; border: none; border-radius: 8px; font-weight: 900; text-transform: uppercase; cursor: pointer; box-shadow: 0 5px 20px rgba(204, 0, 0, 0.3); }
+    </style>
+<link rel="stylesheet" href="gaditas-2027.css">
+<link rel="stylesheet" href="gaditas-pro.css">
+<script>document.documentElement.style.visibility="hidden"</script>
+<script type="module" src="auth-guard.js"></script>
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>EQUIPE <span>GADITAS</span></h2>
+        <div class="menu">
+            <a href="painel.html">Visão Geral</a>
+            <a href="aprovar-aluno.html">Aprovar Alunos</a>
+            <a href="lista-alunos.html">Lista de Alunos</a>
+            <a href="financeiro.html">💰 Financeiro</a>
+            <a href="relatorios.html">📊 Relatórios</a>
+            <a href="estoque.html">📦 Estoque</a>
+            <a href="graduacoes.html">🥋 Graduações</a>
+            <a href="chamada.html" class="ativa">📝 Chamada Digital</a>
+            <a href="documentos.html">📁 Pasta Digital</a>
+            <a href="#" id="btn-sair">Sair</a>
+        </div>
+    </div>
+
+    <div class="conteudo-principal">
+        <div class="header-chamada">
+            <h1>Chamada <span>Diária</span></h1>
+            <p id="data-hoje" style="font-size: 11px; color: #666; font-weight: bold; margin-top: 5px;"></p>
+        </div>
+
+        <div class="filtros">
+            <select id="filtro-ct"></select>
+            <input type="text" id="busca-nome" placeholder="Procurar aluno ativo...">
+        </div>
+
+        <div class="lista-chamada" id="container-chamada"></div>
+
+        <div class="btn-salvar-area">
+            <button class="btn-salvar" onclick="finalizarChamada()">Finalizar Chamada</button>
+        </div>
+    </div>
+
+    <script type="module">
+        import { db } from './firebase-config.js';
+        import { collection, getDocs, addDoc, Timestamp, query, where } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-firestore.js";
+
+        const ctLogado = localStorage.getItem("ct_professor") || "GERAL";
+        let todosAlunos = [];
+        let presentes = new Set();
+
+        document.getElementById('data-hoje').innerText = new Date().toLocaleDateString('pt-BR', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }).toUpperCase();
+
+        async function inicializar() {
+            try {
+                // Carregar Unidades para o Filtro
+                const uniSnap = await getDocs(collection(db, "unidades"));
+                const sel = document.getElementById('filtro-ct');
+                sel.innerHTML = ctLogado === "GERAL" ? `<option value="GERAL">TODAS AS UNIDADES</option>` : "";
+                
+                uniSnap.forEach(u => {
+                    const nomeUni = u.data().nome;
+                    if(ctLogado === "GERAL" || nomeUni.toUpperCase() === ctLogado.toUpperCase()) {
+                        sel.innerHTML += `<option value="${nomeUni}">${nomeUni.toUpperCase()}</option>`;
+                    }
+                });
+
+                // Carregar APENAS Alunos Ativos (Query Sênior para Performance)
+                const q = query(collection(db, "alunos"), where("status", "==", "ativo"));
+                const aluSnap = await getDocs(q);
+                
+                todosAlunos = [];
+                aluSnap.forEach(d => {
+                    todosAlunos.push({ id: d.id, ...d.data() });
+                });
+                
+                renderizar();
+            } catch (e) {
+                console.error("Erro ao inicializar:", e);
+                document.getElementById('container-chamada').innerHTML = "<p style='padding:20px; color:red;'>Erro ao carregar guerreiros.</p>";
+            }
+        }
+
+        function renderizar() {
+            const container = document.getElementById('container-chamada');
+            const filtroCT = document.getElementById('filtro-ct').value;
+            const busca = document.getElementById('busca-nome').value.toLowerCase();
+            container.innerHTML = "";
+
+            const filtrados = todosAlunos.filter(a => {
+                const unidadeAluno = (a.ct || a.unidade || "").toUpperCase();
+                const matchCT = filtroCT === "GERAL" || unidadeAluno === filtroCT.toUpperCase();
+                const matchNome = a.nome.toLowerCase().includes(busca);
+                return matchCT && matchNome;
+            });
+
+            if (filtrados.length === 0) {
+                container.innerHTML = "<p style='grid-column:1/-1; text-align:center; padding:40px; color:#666;'>Nenhum guerreiro ativo encontrado.</p>";
+                return;
+            }
+
+            filtrados.forEach(a => {
+                const card = document.createElement('div');
+                card.className = `aluno-row ${presentes.has(a.id) ? 'presente' : ''}`;
+                card.onclick = () => {
+                    if(presentes.has(a.id)) { presentes.delete(a.id); card.classList.remove('presente'); }
+                    else { presentes.add(a.id); card.classList.add('presente'); }
+                };
+                card.innerHTML = `
+                    <div class="aluno-info">
+                        <div class="avatar">${a.nome.charAt(0).toUpperCase()}</div>
+                        <div>
+                            <div class="nome-aluno">${a.nome.toUpperCase()}</div>
+                            <div class="sub-txt">${a.ct || a.unidade || 'Geral'}</div>
+                        </div>
+                    </div>
+                    <div class="check"></div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        window.finalizarChamada = async () => {
+            if(presentes.size === 0) return alert("Selecione os alunos presentes!");
+            const btn = document.querySelector('.btn-salvar');
+            btn.innerText = "SALVANDO..."; btn.disabled = true;
+
+            const dataRef = new Date().toISOString().split('T')[0];
+            try {
+                for (let id of presentes) {
+                    const aluno = todosAlunos.find(a => a.id === id);
+                    await addDoc(collection(db, "frequencia"), { 
+                        alunoId: id, 
+                        nome: aluno.nome, 
+                        unidade: aluno.ct || aluno.unidade || "Geral", 
+                        data: Timestamp.now(), 
+                        dataRef: dataRef 
+                    });
+                }
+                alert("✓ Presenças registradas com sucesso!");
+                location.reload();
+            } catch (e) { 
+                alert("Erro ao salvar frequência."); 
+                btn.disabled = false; 
+                btn.innerText = "Finalizar Chamada";
+            }
+        };
+
+        document.getElementById('filtro-ct').onchange = renderizar;
+        document.getElementById('busca-nome').oninput = renderizar;
+        document.getElementById('btn-sair').onclick = () => { localStorage.clear(); window.location.href="login.html"; };
+        
+        inicializar();
+    </script>
+
+<script src="areas-2027.js" defer></script>
+<script src="carregando.js"></script>
+</body>
+</html>

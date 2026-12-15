@@ -1,0 +1,90 @@
+import { useEffect, useState } from "react";
+import { ArrowUpRight, Instagram, Menu, X } from "lucide-react";
+import { EXTERNAL_LINKS } from "@/lib/gaditas-content";
+import { IMAGES } from "./images";
+
+const NAV_ITEMS = [
+  { label: "Modalidades", href: "#modalidades" },
+  { label: "Mestre Daniel", href: "#mestre-daniel" },
+  { label: "Unidades", href: "#unidades" },
+  { label: "Jornada", href: "#jornada" },
+  { label: "FAQ", href: "#faq" },
+];
+
+export function SiteHeader() {
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    if (!open) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [open]);
+
+  return (
+    <header className="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur-md">
+      <div className="site-container flex h-20 items-center justify-between gap-5">
+        <a href="#inicio" className="group flex shrink-0 items-center gap-3" aria-label="Equipe Gaditas — voltar ao início">
+          <img src={IMAGES.logo} alt="" width="44" height="45" className="h-11 w-11 rounded-full" />
+          <span className="font-display text-xl leading-none font-black tracking-tight uppercase sm:text-2xl">
+            Equipe <span className="text-primary">Gaditas</span>
+          </span>
+        </a>
+
+        <nav className="hidden items-center gap-6 xl:flex" aria-label="Navegação principal">
+          {NAV_ITEMS.map((item) => (
+            <a key={item.href} href={item.href} className="nav-link">
+              {item.label}
+            </a>
+          ))}
+        </nav>
+
+        <div className="hidden items-center gap-3 md:flex">
+          <a
+            href={EXTERNAL_LINKS.instagram}
+            target="_blank"
+            rel="noreferrer"
+            className="icon-button"
+            aria-label="Abrir Instagram oficial da Equipe Gaditas (nova aba)"
+          >
+            <Instagram className="size-5" aria-hidden="true" />
+          </a>
+          <a href={EXTERNAL_LINKS.panel} target="_blank" rel="noreferrer" className="button-secondary min-h-11 px-5 py-2 text-xs">
+            Painel Gaditas <ArrowUpRight className="size-4" aria-hidden="true" />
+          </a>
+        </div>
+
+        <button
+          type="button"
+          className="icon-button md:hidden"
+          aria-expanded={open}
+          aria-controls="mobile-navigation"
+          aria-label={open ? "Fechar menu" : "Abrir menu"}
+          onClick={() => setOpen((value) => !value)}
+        >
+          {open ? <X className="size-6" aria-hidden="true" /> : <Menu className="size-6" aria-hidden="true" />}
+        </button>
+      </div>
+
+      {open && (
+        <div id="mobile-navigation" className="border-t border-border bg-background md:hidden">
+          <nav className="site-container flex flex-col py-4" aria-label="Navegação para celular">
+            {NAV_ITEMS.map((item) => (
+              <a key={item.href} href={item.href} onClick={() => setOpen(false)} className="border-b border-border py-4 font-display text-2xl font-bold uppercase">
+                {item.label}
+              </a>
+            ))}
+            <a href={EXTERNAL_LINKS.panel} target="_blank" rel="noreferrer" className="button-primary mt-5 w-full">
+              Painel Gaditas <ArrowUpRight className="size-5" aria-hidden="true" />
+            </a>
+            <a href={EXTERNAL_LINKS.instagram} target="_blank" rel="noreferrer" className="button-secondary mt-3 w-full">
+              <Instagram className="size-5" aria-hidden="true" /> @gaditas_fight
+            </a>
+          </nav>
+        </div>
+      )}
+    </header>
+  );
+}

@@ -1,0 +1,38 @@
+<!-- LOVABLE:BEGIN -->
+> [!IMPORTANT]
+> This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
+> published git history — force pushing, or rebasing/amending/squashing commits
+> that are already pushed — as it rewrites history on Lovable's side and the
+> user will likely lose their project history.
+>
+> Commits you push to the connected branch sync back to Lovable and show up in
+> the editor, so keep the branch in a working state.
+
+## What Lovable manages
+
+Rules outside this block are the project's own. Change the pieces below in
+Lovable, not by hand. With the [Lovable MCP](https://mcp.lovable.dev)
+connected, `send_message` asks Lovable to do it; otherwise ask the user to
+use the editor.
+
+- **Database.** Do not add or edit `supabase/migrations/` or `drizzle/`.
+  Ask Lovable to change the schema.
+- **Generated files.** Do not edit a file whose header says it is automatically
+  generated.
+- **AI gateway.** Keep model calls on Lovable's gateway, and keep
+  `LOVABLE_API_KEY` out of browser code.
+- **Connectors.** Lovable provides native connectors. `list_connectors` shows
+  which are enabled; `get_connector_setup_url` only returns the dashboard link. When a
+  connector is enabled, calls go through the connector gateway and need
+  `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
+  own key and store it in Secrets.
+- **Secrets.** Lovable manages them. Do not put secret values in the repo.
+<!-- LOVABLE:END -->
+
+## Portal Gaditas
+
+- Keep approved public facts and external system destinations in `src/lib/gaditas-content.ts`; do not add contact details, schedules, prices or team claims without a verified source.
+- Keep experimental-class submissions browser-local through `src/lib/experimental-booking.ts`; the form must never imply that data was transmitted automatically.
+- Keep the current enrollment, student, teacher, store, radio and content areas on their existing external site rather than recreating authenticated features in this portal.
+- Use the official team photographs through the asset pointers in `src/assets/`; do not replace them with invented fighters or fabricated Instagram posts.
+- Keep this as a single-page portal with section anchors; only add content routes when a section becomes a genuinely separate page.

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagnóstico e Base de Dados - Equipe Gaditas</title>
+<link rel="icon" type="image/png" href="logo-gaditas.png">
+<link rel="apple-touch-icon" href="logo-gaditas.png">
+<meta name="theme-color" content="#050505">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+        :root { --primary: #cc0000; --bg: #050505; --card: #111; --green: #00ff88; --yellow: #f1c40f; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; }
+        body { background: var(--bg); color: #fff; padding: 30px; }
+        .container { max-width: 1000px; margin: 0 auto; }
+        h1 { margin-bottom: 5px; text-transform: uppercase; font-size: 1.5rem; }
+        h1 span { color: var(--primary); }
+        .sub { color: #888; font-size: 0.9rem; margin-bottom: 25px; }
+        
+        .grid-status { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; margin-bottom: 25px; }
+        .status-box { background: var(--card); border: 1px solid #222; border-radius: 10px; padding: 20px; }
+        .status-box h3 { font-size: 0.8rem; color: #888; text-transform: uppercase; margin-bottom: 8px; }
+        .status-box p { font-size: 1.1rem; font-weight: bold; }
+        .conectado { color: var(--green); }
+        .erro { color: var(--primary); }
+
+        .panel { background: var(--card); border: 1px solid #222; border-radius: 12px; padding: 20px; margin-bottom: 20px; }
+        .panel h2 { font-size: 1rem; margin-bottom: 15px; text-transform: uppercase; border-bottom: 1px solid #222; padding-bottom: 10px; }
+        
+        button { background: var(--primary); color: #fff; border: none; padding: 10px 20px; border-radius: 6px; font-weight: bold; cursor: pointer; transition: 0.3s; }
+        button:hover { opacity: 0.8; }
+        
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.85rem; }
+        th, td { text-align: left; padding: 10px; border-bottom: 1px solid #222; }
+        th { color: #888; text-transform: uppercase; font-size: 0.75rem; }
+        
+        .log-box { background: #000; border: 1px solid #333; padding: 15px; border-radius: 6px; font-family: monospace; font-size: 0.8rem; height: 150px; overflow-y: auto; color: #00ff88; }
+        .btn-voltar { display: inline-block; margin-bottom: 20px; color: #aaa; text-decoration: none; font-size: 0.8rem; }
+        .btn-voltar:hover { color: #fff; }
+    </style>
+<link rel="stylesheet" href="gaditas-2027.css">
+<link rel="stylesheet" href="gaditas-pro.css">
+<script>document.documentElement.style.visibility="hidden"</script>
+<script type="module" src="auth-guard.js"></script>
+</head>
+<body>
+
+    <div class="container">
+        <a href="painel.html" class="btn-voltar">← Voltar ao Painel Principal</a>
+        <h1>Painel de Diagnóstico <span>Gaditas</span></h1>
+        <p class="sub">Monitorização em tempo real da base de dados e do estado do sistema.</p>
+
+        <div class="grid-status">
+            <div class="status-box">
+                <h3>Estado da Ligação</h3>
+                <p id="st-conexao" style="color: var(--yellow);">A verificar...</p>
+            </div>
+            <div class="status-box">
+                <h3>Total de Alunos</h3>
+                <p id="st-alunos">-</p>
+            </div>
+            <div class="status-box">
+                <h3>Total de Professores</h3>
+                <p id="st-professores">-</p>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h2>Ações Rápidas de Diagnóstico</h2>
+            <button onclick="executarDiagnostico()">Testar Ligação e Atualizar Dados</button>
+        </div>
+
+        <div class="panel">
+            <h2>Dados Recentes na Base de Dados (Alunos)</h2>
+            <div style="overflow-x: auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>E-mail</th>
+                            <th>Unidade (CT)</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabela-dados">
+                        <tr><td colspan="4" style="color: #888;">A carregar dados...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h2>Consola de Erros e Logs do Sistema</h2>
+            <div id="consola-logs" class="log-box">A inicializar sistema de logs...</div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { db } from './firebase-config.js';
+        import { collection, getDocs } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-firestore.js";
+
+        function logMensagem(msg, tipo = "info") {
+            const caixa = document.getElementById('consola-logs');
+            const cor = tipo === "erro" ? "color: #ff4444;" : tipo === "sucesso" ? "color: #00ff88;" : "color: #aaa;";
+            caixa.innerHTML += `<div style="${cor}">[${new Date().toLocaleTimeString()}] ${msg}</div>`;
+            caixa.scrollTop = caixa.scrollHeight;
+        }
+
+        window.executarDiagnostico = async () => {
+            const stConexao = document.getElementById('st-conexao');
+            const stAlunos = document.getElementById('st-alunos');
+            const stProf = document.getElementById('st-professores');
+            const tabela = document.getElementById('tabela-dados');
+
+            stConexao.innerText = "A testar...";
+            stConexao.style.color = "var(--yellow)";
+            logMensagem("A iniciar teste de comunicação com o Firestore...");
+
+            try {
+                // Testa leitura de Alunos
+                const snapAlunos = await getDocs(collection(db, "alunos"));
+                stAlunos.innerText = snapAlunos.size;
+                logMensagem(`Sucesso ao ler coleção 'alunos' (${snapAlunos.size} registos encontrados).`, "sucesso");
+
+                // Testa leitura de Professores
+                const snapProf = await getDocs(collection(db, "professores"));
+                stProf.innerText = snapProf.size;
+                logMensagem(`Sucesso ao ler coleção 'professores' (${snapProf.size} registos encontrados).`, "sucesso");
+
+                // Ligação bem-sucedida
+                stConexao.innerText = "Conectado com Sucesso";
+                stConexao.className = "conectado";
+
+                // Preenche a tabela com os alunos encontrados
+                tabela.innerHTML = "";
+                let contador = 0;
+                snapAlunos.forEach(doc => {
+                    if (contador < 10) { // Mostra os primeiros 10
+                        const d = doc.data();
+                        tabela.innerHTML += `
+                            <tr>
+                                <td>${d.nome || 'N/A'}</td>
+                                <td>${d.email || 'N/A'}</td>
+                                <td>${d.ct || 'N/A'}</td>
+                                <td><span style="color:${d.status === 'ativo' ? 'var(--green)' : 'var(--yellow)'}">${d.status || 'pendente'}</span></td>
+                            </tr>
+                        `;
+                        contador++;
+                    }
+                });
+
+                if (contador === 0) {
+                    tabela.innerHTML = `<tr><td colspan="4" style="color: #888;">Nenhum aluno registado na base de dados ainda.</td></tr>`;
+                }
+
+            } catch (error) {
+                console.error("Erro no diagnóstico:", error);
+                stConexao.innerText = "Erro de Ligação / Permissão";
+                stConexao.className = "erro";
+                logMensagem(`ERRO CRÍTICO: ${error.message}`, "erro");
+                
+                if (error.code === 'permission-denied') {
+                    logMensagem("DICA: O Firebase bloqueou a leitura. Verifique se as Regras de Segurança (Firestore Rules) permitem leitura.", "erro");
+                }
+            }
+        };
+
+        // Executa o diagnóstico automaticamente ao abrir a página
+        executarDiagnostico();
+    </script>
+
+<script src="areas-2027.js" defer></script>
+<script src="carregando.js"></script>
+</body>
+</html>

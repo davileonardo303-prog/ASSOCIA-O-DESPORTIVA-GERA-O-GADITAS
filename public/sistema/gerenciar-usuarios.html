@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestão de Equipe - Equipe Gaditas</title>
+<link rel="icon" type="image/png" href="logo-gaditas.png">
+<link rel="apple-touch-icon" href="logo-gaditas.png">
+<meta name="theme-color" content="#050505">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #cc0000; --bg: #0a0a0a; --card: #1a1a1a; --text: #ffffff; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; }
+        body { background-color: var(--bg); color: var(--text); display: flex; min-height: 100vh; }
+        
+        .sidebar { width: 260px; min-width: 260px; background-color: #111; border-right: 2px solid var(--primary); display: flex; flex-direction: column; position: sticky; top: 0; height: 100vh; z-index: 1000; }
+        .sidebar h2 { text-align: center; padding: 30px 10px; text-transform: uppercase; font-size: 18px; font-weight: 900; }
+        .sidebar h2 span { color: var(--primary); }
+        .menu { flex: 1; }
+        .menu a { display: flex; align-items: center; padding: 16px 25px; color: #bbb; text-decoration: none; transition: 0.3s; border-left: 4px solid transparent; font-size: 13px; font-weight: 600; text-transform: uppercase; }
+        .menu a:hover, .menu a.ativa { background-color: #1a1a1a; color: #fff; border-left: 4px solid var(--primary); }
+
+        .conteudo-principal { flex: 1; padding: 40px; width: calc(100% - 260px); }
+        h1 { margin-bottom: 30px; text-transform: uppercase; letter-spacing: 1px; font-size: 24px; font-weight: 900; }
+
+        .form-box { background: var(--card); padding: 30px; border-radius: 8px; border-top: 3px solid var(--primary); margin-bottom: 40px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .grid-campos { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 20px; }
+        
+        label { display: block; font-size: 10px; color: #888; text-transform: uppercase; margin-bottom: 5px; font-weight: bold; }
+        input, select { padding: 12px; background: #000; border: 1px solid #333; color: #fff; border-radius: 5px; outline: none; width: 100%; transition: 0.3s; }
+        input:focus, select:focus { border-color: var(--primary); }
+        
+        .btn-add { background: var(--primary); color: #fff; padding: 14px; border: none; cursor: pointer; font-weight: 900; border-radius: 5px; transition: 0.3s; text-transform: uppercase; width: 100%; letter-spacing: 1px; }
+        .btn-add:hover { background: #ff0000; transform: translateY(-2px); }
+
+        .table-container { background: var(--card); border-radius: 8px; overflow: hidden; }
+        table { width: 100%; border-collapse: collapse; }
+        th { background: #000; color: var(--primary); padding: 15px; text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; }
+        td { padding: 15px; border-bottom: 1px solid #2a2a2a; color: #eee; font-size: 13px; }
+        
+        .badge { padding: 4px 10px; border-radius: 4px; font-size: 10px; font-weight: 900; text-transform: uppercase; }
+        .badge-admin { background: #ffc107; color: #000; }
+        .badge-prof { background: #0088ff; color: #fff; }
+        
+        .btn-del { background: #222; color: #ff4444; border: 1px solid #ff4444; padding: 8px 12px; border-radius: 4px; cursor: pointer; font-size: 10px; font-weight: bold; }
+        .btn-del:hover { background: #ff4444; color: #fff; }
+    </style>
+<link rel="stylesheet" href="gaditas-2027.css">
+<link rel="stylesheet" href="gaditas-pro.css">
+<script>document.documentElement.style.visibility="hidden"</script>
+<script type="module" src="auth-guard.js"></script>
+</head>
+<body>
+
+    <div class="sidebar">
+    <h2>EQUIPE <span>GADITAS</span></h2>
+    <div class="menu">
+        <a href="painel.html">Visão Geral</a>
+        <a href="aprovar-aluno.html">Aprovar Alunos</a>
+        <a href="lista-alunos.html">Lista de Alunos</a>
+        <a href="financeiro.html">💰 Financeiro</a>
+        <a href="relatorios.html">📊 Relatórios</a>
+        <a href="estoque.html">📦 Estoque</a>
+        <a href="graduacoes.html">🥋 Graduações</a>
+        <a href="chamada.html">📝 Chamada Digital</a>
+        <a href="documentos.html">📁 Pasta Digital</a>
+        <a href="#" id="btn-sair">Sair</a>
+    </div>
+</div>
+    <div class="conteudo-principal">
+        <h1>Gestão de Acessos</h1>
+
+        <div class="form-box">
+            <form id="form-user">
+                <div class="grid-campos">
+                    <div>
+                        <label>Nome Completo</label>
+                        <input type="text" id="nome-user" placeholder="Ex: Mestre Daniel" required>
+                    </div>
+                    <div>
+                        <label>E-mail (Login)</label>
+                        <input type="email" id="email-user" placeholder="contato@equipe.com" required>
+                    </div>
+                    <div>
+                        <label>Senha de Acesso</label>
+                        <input type="password" id="senha-user" placeholder="Mínimo 6 dígitos" minlength="6" required>
+                    </div>
+                </div>
+                <div class="grid-campos" style="grid-template-columns: 1fr 1.5fr 1fr;">
+                    <div>
+                        <label>Nível de Acesso</label>
+                        <select id="nivel-user" required>
+                            <option value="professor" selected>Professor de CT</option>
+                            <option value="admin">Administrador Geral</option>
+                        </select>
+                    </div>
+                    <div id="container-ct">
+                        <label>Unidade Designada</label>
+                        <select id="select-ct">
+                            <option value="" disabled selected>Carregando unidades...</option>
+                        </select>
+                    </div>
+                    <div style="display: flex; align-items: flex-end;">
+                        <button type="submit" class="btn-add">CRIAR CONTA OFICIAL</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Perfil</th>
+                        <th>Nome</th>
+                        <th>E-mail</th>
+                        <th>Unidade</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody id="corpo-tabela"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <script type="module">
+        import { auth, db } from './firebase-config.js';
+        import { firebaseConfig } from './firebase-config.js';
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/12.10.0/firebase-app.js';
+        import { getAuth } from 'https://www.gstatic.com/firebasejs/12.10.0/firebase-auth.js';
+        
+        import { collection, getDocs, deleteDoc, doc, setDoc } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-firestore.js";
+        import { createUserWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-auth.js";
+
+        
+        
+        
+        
+
+        // Instância secundária para criar utilizadores sem deslogar o admin atual
+        const appAux = initializeApp(firebaseConfig, "EquipeAuxiliar");
+        const authAux = getAuth(appAux);
+
+        if (localStorage.getItem("ct_professor") !== "GERAL") window.location.href = "painel.html";
+
+        async function init() {
+            const selectCT = document.getElementById("select-ct");
+            const snapUnidades = await getDocs(collection(db, "unidades"));
+            selectCT.innerHTML = '<option value="" disabled selected>Selecionar CT...</option>';
+            snapUnidades.forEach(u => selectCT.innerHTML += `<option value="${u.data().nome}">${u.data().nome}</option>`);
+            carregarEquipe();
+        }
+
+        async function carregarEquipe() {
+            const tabela = document.getElementById("corpo-tabela");
+            tabela.innerHTML = "";
+            const [snapAdmin, snapProf] = await Promise.all([getDocs(collection(db, "administradores")), getDocs(collection(db, "professores"))]);
+            
+            snapAdmin.forEach(d => renderLinha(d.data(), d.id, 'admin'));
+            snapProf.forEach(d => renderLinha(d.data(), d.id, 'professor'));
+        }
+
+        function renderLinha(u, id, tipo) {
+            document.getElementById("corpo-tabela").innerHTML += `
+                <tr>
+                    <td><span class="badge ${tipo==='admin'?'badge-admin':'badge-prof'}">${tipo}</span></td>
+                    <td><b>${u.nome}</b></td>
+                    <td>${u.email}</td>
+                    <td>${u.ct || 'ACESSO GERAL'}</td>
+                    <td><button class="btn-del" onclick="remover('${id}', '${tipo==='admin'?'administradores':'professores'}')">REMOVER</button></td>
+                </tr>`;
+        }
+
+        document.getElementById("form-user").onsubmit = async (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            const nome = document.getElementById("nome-user").value;
+            const email = document.getElementById("email-user").value;
+            const senha = document.getElementById("senha-user").value;
+            const nivel = document.getElementById("nivel-user").value;
+            const ct = document.getElementById("select-ct").value;
+
+            btn.innerText = "CRIANDO...";
+            try {
+                // 1. Cria no Auth
+                const cred = await createUserWithEmailAndPassword(authAux, email, senha);
+                await signOut(authAux);
+
+                // 2. Grava no Firestore com o mesmo UID
+                const colecao = nivel === "admin" ? "administradores" : "professores";
+                const dados = { nome, email, data_cadastro: new Date() };
+                if(nivel === "professor") dados.ct = ct;
+
+                await setDoc(doc(db, colecao, cred.user.uid), dados);
+                alert("✅ Conta de equipe criada!");
+                e.target.reset(); carregarEquipe();
+            } catch (err) { alert("Erro: " + err.message); }
+            btn.innerText = "CRIAR CONTA OFICIAL";
+        };
+
+        window.remover = async (id, col) => {
+            if(confirm("Remover acesso permanentemente?")) {
+                await deleteDoc(doc(db, col, id));
+                carregarEquipe();
+            }
+        };
+
+        document.getElementById("btn-sair").onclick = () => { localStorage.clear(); window.location.href="login.html"; };
+        init();
+    </script>
+
+<script src="areas-2027.js" defer></script>
+<script src="carregando.js"></script>
+</body>
+</html>

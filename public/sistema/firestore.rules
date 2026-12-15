@@ -1,0 +1,46 @@
+rules_version = '2';
+// Equipe Gaditas — regras propostas (revisar e publicar no Firebase Console)
+// Princípio: público só lê conteúdo público; aluno só vê o próprio registro;
+// equipe (administradores/professores) gerencia a operação.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function logado() { return request.auth != null; }
+    function equipe() {
+      return logado() && (
+        exists(/databases/$(database)/documents/administradores/$(request.auth.uid)) ||
+        exists(/databases/$(database)/documents/professores/$(request.auth.uid))
+      );
+    }
+    function admin() {
+      return logado() &&
+        exists(/databases/$(database)/documents/administradores/$(request.auth.uid));
+    }
+
+    // Conteúdo público do site
+    match /galeria/{id} { allow read: if true; allow write: if equipe(); }
+    match /eventos/{id} { allow read: if true; allow write: if equipe(); }
+    match /unidades/{id} { allow read: if true; allow write: if admin(); }
+    match /configuracoes/{id} { allow read: if equipe(); allow write: if admin(); }
+
+    // Pessoas
+    match /alunos/{uid} {
+      allow read: if equipe() || (logado() && request.auth.uid == uid);
+      allow create: if equipe() || (logado() && request.auth.uid == uid);
+      allow update, delete: if equipe();
+    }
+    match /professores/{uid} {
+      allow read: if equipe();
+      allow write: if admin();
+    }
+    match /administradores/{uid} {
+      allow read: if admin() || (logado() && request.auth.uid == uid);
+      allow write: if admin();
+    }
+    match /frequencia/{id} {
+      allow read, write: if equipe();
+    }
+
+    // Qualquer outra coleção: fechada por padrão
+    match /{document=**} { allow read, write: if false; }
+  }
+}
