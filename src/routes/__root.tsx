@@ -88,6 +88,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:description", content: "Muay Thai, Luta Livre e MMA no Rio de Janeiro. Unidades em Campo Grande, Bangu e Seropédica." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "theme-color", content: "#050505" },
     ],
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -100,7 +101,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      { rel: "icon", href: "/sistema/logo-gaditas.png", type: "image/png" },
+      { rel: "apple-touch-icon", href: "/sistema/logo-gaditas.png" },
     ],
   }),
   shellComponent: RootShell,
