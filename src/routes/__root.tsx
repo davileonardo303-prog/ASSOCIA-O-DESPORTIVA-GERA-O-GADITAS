@@ -103,6 +103,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { rel: "icon", href: "/sistema/logo-gaditas.png", type: "image/png" },
       { rel: "apple-touch-icon", href: "/sistema/logo-gaditas.png" },
+      { rel: "manifest", href: "/manifest.webmanifest" },
     ],
   }),
   shellComponent: RootShell,
