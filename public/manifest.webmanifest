@@ -1,0 +1,14 @@
+{
+  "name": "Equipe Gaditas",
+  "short_name": "Gaditas",
+  "description": "Muay Thai, Luta Livre e MMA no Rio de Janeiro. Unidades em Campo Grande, Bangu e Seropédica.",
+  "lang": "pt-BR",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#050505",
+  "theme_color": "#050505",
+  "icons": [
+    { "src": "/sistema/logo-gaditas.png", "sizes": "568x584", "type": "image/png", "purpose": "any" }
+  ]
+}
