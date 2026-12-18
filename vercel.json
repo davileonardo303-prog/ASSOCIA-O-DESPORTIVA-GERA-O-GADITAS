@@ -1,1 +1,28 @@
-{"framework":"vite","installCommand":"bun install --frozen-lockfile","buildCommand":"bun run build"}
+{
+  "buildCommand": "bun run build",
+  "framework": "vite",
+  "headers": [
+    {
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        }
+      ],
+      "source": "/(.*)"
+    }
+  ],
+  "installCommand": "bun install --frozen-lockfile"
+}
