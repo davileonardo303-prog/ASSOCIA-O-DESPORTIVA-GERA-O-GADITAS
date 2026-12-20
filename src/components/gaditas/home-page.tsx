@@ -55,12 +55,12 @@ const UNIT_CARDS: Array<{ name: Unit; number: string }> = [
 ];
 
 const GALLERY = [
-  { image: IMAGES.treino01, alt: "Turma da Equipe Gaditas reunida no tatame", className: "sm:col-span-2 sm:row-span-2" },
-  { image: IMAGES.treino02, alt: "Atletas da Equipe Gaditas posando após treino", className: "" },
-  { image: IMAGES.treino06, alt: "Atletas da Equipe Gaditas no ringue", className: "" },
-  { image: IMAGES.equipe04, alt: "Atleta da Equipe Gaditas com cinturão", className: "" },
-  { image: IMAGES.equipe07, alt: "Atleta da Equipe Gaditas com sua equipe", className: "" },
-  { image: IMAGES.treino03, alt: "Grupo da Equipe Gaditas no tatame", className: "sm:col-span-2" },
+  { image: IMAGES.treino01, alt: "Turma da Equipe Gaditas reunida no tatame", width: 539, height: 361, className: "sm:col-span-2 sm:row-span-2" },
+  { image: IMAGES.treino02, alt: "Atletas da Equipe Gaditas posando após treino", width: 540, height: 408, className: "" },
+  { image: IMAGES.treino06, alt: "Atletas da Equipe Gaditas no ringue", width: 535, height: 394, className: "" },
+  { image: IMAGES.equipe04, alt: "Atleta da Equipe Gaditas com cinturão", width: 271, height: 290, className: "" },
+  { image: IMAGES.equipe07, alt: "Atleta da Equipe Gaditas com sua equipe", width: 269, height: 235, className: "" },
+  { image: IMAGES.treino03, alt: "Grupo da Equipe Gaditas no tatame", width: 536, height: 274, className: "sm:col-span-2" },
 ] as const;
 
 function SectionHeading({ eyebrow, title, description, dark = true }: { eyebrow: string; title: ReactNode; description?: string; dark?: boolean }) {
@@ -329,7 +329,7 @@ export function HomePage() {
               {GALLERY.map((photo, index) => (
                 <Reveal key={photo.image} className={`${photo.className} h-full`} delay={(index % 4) * 70}>
                   <a href={EXTERNAL_LINKS.instagram} target="_blank" rel="noreferrer" className="group relative block h-full overflow-hidden border border-border bg-card" aria-label={`${photo.alt} — abrir Instagram oficial (nova aba)`}>
-                    <img src={photo.image} alt={photo.alt} loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-105 group-hover:opacity-75" />
+                    <img src={photo.image} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" decoding="async" className="h-full w-full object-cover transition duration-500 group-hover:scale-105 group-hover:opacity-75" />
                     <span className="absolute right-3 bottom-3 flex size-10 items-center justify-center bg-primary text-primary-foreground opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"><Instagram className="size-5" aria-hidden="true" /></span>
                   </a>
                 </Reveal>
