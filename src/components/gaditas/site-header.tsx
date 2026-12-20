@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowUpRight, Instagram, Menu, X } from "lucide-react";
+import { ArrowUpRight, Instagram, Menu, Type, X } from "lucide-react";
 import { EXTERNAL_LINKS } from "@/lib/gaditas-content";
 import { IMAGES } from "./images";
 
@@ -11,8 +11,26 @@ const NAV_ITEMS = [
   { label: "FAQ", href: "#faq" },
 ];
 
+const TEXT_SIZE_KEY = "gaditas-texto-maior";
+
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const [largeText, setLargeText] = useState(false);
+
+  useEffect(() => {
+    const saved = window.localStorage.getItem(TEXT_SIZE_KEY) === "1";
+    setLargeText(saved);
+    document.documentElement.style.fontSize = saved ? "112.5%" : "";
+  }, []);
+
+  const toggleLargeText = () => {
+    setLargeText((value) => {
+      const next = !value;
+      document.documentElement.style.fontSize = next ? "112.5%" : "";
+      window.localStorage.setItem(TEXT_SIZE_KEY, next ? "1" : "0");
+      return next;
+    });
+  };
 
   useEffect(() => {
     if (!open) return;
@@ -42,6 +60,15 @@ export function SiteHeader() {
         </nav>
 
         <div className="hidden items-center gap-3 md:flex">
+          <button
+            type="button"
+            onClick={toggleLargeText}
+            aria-pressed={largeText}
+            className="button-secondary min-h-11 px-4 py-2 text-xs"
+            aria-label={largeText ? "Voltar ao tamanho normal do texto" : "Aumentar o tamanho do texto"}
+          >
+            <Type className="size-4" aria-hidden="true" /> Texto maior
+          </button>
           <a
             href={EXTERNAL_LINKS.instagram}
             target="_blank"
@@ -76,7 +103,16 @@ export function SiteHeader() {
                 {item.label}
               </a>
             ))}
-            <a href={EXTERNAL_LINKS.panel} target="_blank" rel="noreferrer" className="button-primary mt-5 w-full">
+            <button
+              type="button"
+              onClick={toggleLargeText}
+              aria-pressed={largeText}
+              className="button-secondary mt-5 w-full"
+              aria-label={largeText ? "Voltar ao tamanho normal do texto" : "Aumentar o tamanho do texto"}
+            >
+              <Type className="size-5" aria-hidden="true" /> Texto maior {largeText ? "(ligado)" : ""}
+            </button>
+            <a href={EXTERNAL_LINKS.panel} target="_blank" rel="noreferrer" className="button-primary mt-3 w-full">
               Painel Gaditas <ArrowUpRight className="size-5" aria-hidden="true" />
             </a>
             <a href={EXTERNAL_LINKS.instagram} target="_blank" rel="noreferrer" className="button-secondary mt-3 w-full">
