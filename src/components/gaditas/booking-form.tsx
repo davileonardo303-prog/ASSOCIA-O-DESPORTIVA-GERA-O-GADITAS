@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, CheckCircle2, Instagram, MapPin, RotateCcw, Save, ShieldCheck, UserRound } from "lucide-react";
 import {
   EMPTY_BOOKING,
@@ -29,6 +29,16 @@ export function BookingForm({ preselection }: { preselection: BookingPreselectio
   const [draft, setDraft] = useState<BookingDraft>(EMPTY_BOOKING);
   const [saved, setSaved] = useState<SavedBooking | null>(null);
   const [error, setError] = useState("");
+  const formRef = useRef<HTMLFormElement>(null);
+  const focusStepTitleRef = useRef(false);
+
+  // Ao avançar/voltar de passo, o foco vai para o título do novo passo:
+  // quem usa teclado ou leitor de tela não fica perdido no botão "Continuar".
+  useEffect(() => {
+    if (!focusStepTitleRef.current) return;
+    focusStepTitleRef.current = false;
+    formRef.current?.querySelector<HTMLElement>("[data-step-title]")?.focus({ preventScroll: true });
+  }, [step]);
 
   useEffect(() => {
     const existing = loadBooking();
@@ -61,6 +71,7 @@ export function BookingForm({ preselection }: { preselection: BookingPreselectio
       return;
     }
     setError("");
+    focusStepTitleRef.current = true;
     setStep((current) => Math.min(current + 1, 4));
   };
 
@@ -120,7 +131,10 @@ export function BookingForm({ preselection }: { preselection: BookingPreselectio
   }
 
   return (
-    <form onSubmit={handleSubmit} className="cut-corner border border-border bg-card p-6 sm:p-10" noValidate>
+    <form ref={formRef} onSubmit={handleSubmit} className="cut-corner border border-border bg-card p-6 sm:p-10" noValidate>
+      <p className="mb-4 text-base font-bold" aria-live="polite">
+        Passo {step} de 4 — <span className="text-primary">{STEPS[step - 1]}</span>
+      </p>
       <ol className="grid grid-cols-4 gap-2" aria-label="Progresso do pré-agendamento">
         {STEPS.map((label, index) => {
           const itemStep = index + 1;
@@ -140,7 +154,7 @@ export function BookingForm({ preselection }: { preselection: BookingPreselectio
       <div className="mt-9 min-h-72">
         {step === 1 && (
           <fieldset>
-            <legend className="form-legend"><UserRound className="size-6 text-primary" aria-hidden="true" /> Como podemos chamar você?</legend>
+            <legend className="form-legend" data-step-title tabIndex={-1}><UserRound className="size-6 text-primary" aria-hidden="true" /> Como podemos chamar você?</legend>
             <p className="form-help">Comece pelo seu nome. Você revisará tudo antes de salvar.</p>
             <label htmlFor="booking-name" className="mt-8 block text-sm font-bold">Nome</label>
             <input
@@ -156,6 +170,7 @@ export function BookingForm({ preselection }: { preselection: BookingPreselectio
               placeholder="Digite seu nome"
               className="form-input mt-3"
               aria-describedby={error ? "booking-error" : "booking-name-help"}
+              aria-invalid={error ? true : undefined}
             />
             <p id="booking-name-help" className="mt-3 text-sm text-muted-foreground">Não pedimos telefone nem WhatsApp neste formulário.</p>
           </fieldset>
@@ -163,7 +178,7 @@ export function BookingForm({ preselection }: { preselection: BookingPreselectio
 
         {step === 2 && (
           <fieldset>
-            <legend className="form-legend">Qual caminho você quer experimentar?</legend>
+            <legend className="form-legend" data-step-title tabIndex={-1}>Qual caminho você quer experimentar?</legend>
             <p className="form-help">Escolha uma das três modalidades da Equipe Gaditas.</p>
             <div className="mt-7 grid gap-3 sm:grid-cols-3">
               {MODALITIES.map((modality, index) => (
@@ -185,7 +200,7 @@ export function BookingForm({ preselection }: { preselection: BookingPreselectio
 
         {step === 3 && (
           <fieldset>
-            <legend className="form-legend"><MapPin className="size-6 text-primary" aria-hidden="true" /> Onde você quer treinar?</legend>
+            <legend className="form-legend" data-step-title tabIndex={-1}><MapPin className="size-6 text-primary" aria-hidden="true" /> Onde você quer treinar?</legend>
             <p className="form-help">Selecione a unidade de sua preferência no Rio de Janeiro.</p>
             <div className="mt-7 grid gap-3">
               {UNITS.map((unit) => (
@@ -208,7 +223,7 @@ export function BookingForm({ preselection }: { preselection: BookingPreselectio
 
         {step === 4 && (
           <div>
-            <h3 className="form-legend">Revise seu pré-agendamento</h3>
+            <h3 className="form-legend" data-step-title tabIndex={-1}>Revise seu pré-agendamento</h3>
             <p className="form-help">Confira os dados antes de salvá-los neste navegador.</p>
             <dl className="mt-7 divide-y divide-border border-y border-border">
               <div className="grid grid-cols-[100px_1fr] gap-4 py-4"><dt className="summary-label">Nome</dt><dd className="font-semibold break-words">{draft.name.trim()}</dd></div>
@@ -226,7 +241,7 @@ export function BookingForm({ preselection }: { preselection: BookingPreselectio
       {error && <p id="booking-error" role="alert" className="mt-5 border-l-2 border-primary pl-4 text-sm font-semibold text-foreground">{error}</p>}
 
       <div className="mt-8 flex flex-col-reverse gap-3 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
-        <button type="button" className={cn("button-secondary", step === 1 && "invisible pointer-events-none")} onClick={() => { setStep((current) => Math.max(current - 1, 1)); setError(""); }} tabIndex={step === 1 ? -1 : undefined}>
+        <button type="button" className={cn("button-secondary", step === 1 && "invisible pointer-events-none")} onClick={() => { focusStepTitleRef.current = true; setStep((current) => Math.max(current - 1, 1)); setError(""); }} tabIndex={step === 1 ? -1 : undefined}>
           <ArrowLeft className="size-5" aria-hidden="true" /> Voltar
         </button>
         {step < 4 ? (

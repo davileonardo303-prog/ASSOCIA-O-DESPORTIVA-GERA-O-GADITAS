@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import { ArrowDown, ArrowDownRight, ArrowRight, ArrowUpRight, ChevronRight, Dumbbell, HeartHandshake, Instagram, MapPin, Shield, Swords, Target, Users } from "lucide-react";
+import { ArrowDown, ArrowDownRight, ArrowRight, ArrowUp, ArrowUpRight, ChevronRight, Dumbbell, HeartHandshake, Instagram, MapPin, Shield, Swords, Target, Users } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { EXTERNAL_LINKS, FAQ_ITEMS, JOURNEY_STEPS, TICKER_ITEMS } from "@/lib/gaditas-content";
 import type { Modality, Unit } from "@/lib/experimental-booking";
@@ -14,6 +14,8 @@ const MODALITY_CARDS: Array<{
   name: Modality;
   number: string;
   image: string;
+  width: number;
+  height: number;
   alt: string;
   subtitle: string;
   description: string;
@@ -23,6 +25,8 @@ const MODALITY_CARDS: Array<{
     name: "Muay Thai",
     number: "01",
     image: IMAGES.treino06,
+    width: 535,
+    height: 394,
     alt: "Atletas da Equipe Gaditas reunidos no ringue",
     subtitle: "Arte das oito armas",
     description: "Técnica, condicionamento e disciplina em uma modalidade que trabalha diferentes recursos de golpeio.",
@@ -32,6 +36,8 @@ const MODALITY_CARDS: Array<{
     name: "Luta Livre",
     number: "02",
     image: IMAGES.treino01,
+    width: 539,
+    height: 361,
     alt: "Turma da Equipe Gaditas no tatame",
     subtitle: "Grappling e chão",
     description: "Controle, posicionamento e trabalho de chão para desenvolver consciência corporal e estratégia.",
@@ -41,6 +47,8 @@ const MODALITY_CARDS: Array<{
     name: "MMA",
     number: "03",
     image: IMAGES.equipe07,
+    width: 269,
+    height: 235,
     alt: "Equipe Gaditas reunida em evento de luta",
     subtitle: "Artes marciais mistas",
     description: "Uma visão integrada das técnicas em pé e no chão, com orientação e evolução dentro do tatame.",
@@ -70,6 +78,35 @@ function SectionHeading({ eyebrow, title, description, dark = true }: { eyebrow:
       <h2 className="section-title mt-5">{title}</h2>
       {description && <p className={`mt-6 max-w-2xl text-lg leading-relaxed ${dark ? "text-muted-foreground" : "text-paper-muted"}`}>{description}</p>}
     </div>
+  );
+}
+
+function BackToTop() {
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setVisible(window.scrollY > 700);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  if (!visible) return null;
+
+  return (
+    <button
+      type="button"
+      onClick={() =>
+        window.scrollTo({
+          top: 0,
+          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+        })
+      }
+      aria-label="Voltar ao topo da página"
+      className="fixed right-3 bottom-24 z-40 inline-flex min-h-12 items-center gap-2 border border-border bg-background/95 px-4 py-3 text-sm font-black uppercase shadow-2xl backdrop-blur-sm transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary md:right-6 md:bottom-6"
+    >
+      <ArrowUp className="size-5 text-primary" aria-hidden="true" /> Topo
+    </button>
   );
 }
 
@@ -212,7 +249,7 @@ export function HomePage() {
               {MODALITY_CARDS.map((modality, index) => (
                 <Reveal key={modality.name} delay={index * 100}>
                   <article className="modality-card group relative isolate flex min-h-[560px] flex-col justify-end overflow-hidden border border-border bg-card p-7 sm:p-8">
-                    <img src={modality.image} alt={modality.alt} width="540" height="400" loading="lazy" className="absolute inset-0 -z-20 h-full w-full object-cover grayscale-[0.25] transition duration-700 group-hover:scale-105 group-hover:grayscale-0" />
+                    <img src={modality.image} alt={modality.alt} width={modality.width} height={modality.height} loading="lazy" decoding="async" className="absolute inset-0 -z-20 h-full w-full object-cover grayscale-[0.25] transition duration-700 group-hover:scale-105 group-hover:grayscale-0" />
                     <div className="modality-shade absolute inset-0 -z-10" />
                     <span className="absolute top-6 left-7 font-display text-xl font-bold text-primary">{modality.number}</span>
                     <Swords className="absolute top-6 right-7 size-6 text-foreground" aria-hidden="true" />
@@ -238,7 +275,7 @@ export function HomePage() {
               <div className="absolute -top-5 -left-5 h-32 w-32 border-t-2 border-l-2 border-primary" aria-hidden="true" />
               <div className="absolute -right-5 -bottom-5 h-40 w-40 border-r-2 border-b-2 border-primary" aria-hidden="true" />
               <div className="cut-corner relative overflow-hidden bg-background">
-                <img src={IMAGES.mestreDaniel} alt="Mestre Daniel, líder da Equipe Gaditas" width="720" height="900" loading="lazy" className="aspect-[4/5] w-full object-cover" />
+                <img src={IMAGES.mestreDaniel} alt="Mestre Daniel, líder da Equipe Gaditas" width="720" height="900" loading="lazy" decoding="async" className="aspect-[4/5] w-full object-cover" />
                 <div className="absolute right-0 bottom-0 left-0 bg-background/90 p-5 backdrop-blur-sm">
                   <p className="text-xs font-bold tracking-[0.2em] uppercase text-primary">Liderança Gaditas</p>
                   <p className="mt-1 font-display text-3xl font-black uppercase">Mestre Daniel</p>
@@ -379,7 +416,7 @@ export function HomePage() {
           <div className="site-container grid gap-12 lg:grid-cols-[0.75fr_1.25fr] lg:gap-20">
             <Reveal><SectionHeading eyebrow="07 / Dúvidas frequentes" title={<>Antes do<br /><span className="text-primary">primeiro golpe.</span></>} description="Informação clara para você dar o primeiro passo com confiança." /></Reveal>
             <Reveal delay={100}>
-              <Accordion type="single" collapsible className="border-t border-border">
+              <Accordion type="single" collapsible defaultValue="item-0" className="border-t border-border">
                 {FAQ_ITEMS.map((item, index) => (
                   <AccordionItem key={item.question} value={`item-${index}`} className="border-b border-border">
                     <AccordionTrigger className="py-6 text-left font-display text-2xl leading-tight font-bold uppercase hover:text-primary hover:no-underline sm:text-3xl [&>svg]:size-6 [&>svg]:text-primary">{item.question}</AccordionTrigger>
@@ -411,6 +448,7 @@ export function HomePage() {
         <button type="button" onClick={() => goToBooking()} className="button-primary w-full shadow-2xl">Aula Experimental Grátis <ArrowDownRight className="size-5" aria-hidden="true" /></button>
       </div>
       <div className="h-20 md:hidden" aria-hidden="true" />
+      <BackToTop />
     </>
   );
 }

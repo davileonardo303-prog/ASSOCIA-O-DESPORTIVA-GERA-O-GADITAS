@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Instagram, Menu, Type, X } from "lucide-react";
 import { EXTERNAL_LINKS } from "@/lib/gaditas-content";
 import { IMAGES } from "./images";
@@ -16,6 +16,7 @@ const TEXT_SIZE_KEY = "gaditas-texto-maior";
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const [largeText, setLargeText] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const saved = window.localStorage.getItem(TEXT_SIZE_KEY) === "1";
@@ -35,7 +36,11 @@ export function SiteHeader() {
   useEffect(() => {
     if (!open) return;
     const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
+      if (event.key === "Escape") {
+        setOpen(false);
+        // Devolve o foco ao botão do menu: quem usa teclado não fica perdido.
+        menuButtonRef.current?.focus();
+      }
     };
     window.addEventListener("keydown", closeOnEscape);
     return () => window.removeEventListener("keydown", closeOnEscape);
@@ -84,6 +89,7 @@ export function SiteHeader() {
         </div>
 
         <button
+          ref={menuButtonRef}
           type="button"
           className="icon-button md:hidden"
           aria-expanded={open}
@@ -98,6 +104,9 @@ export function SiteHeader() {
       {open && (
         <div id="mobile-navigation" className="border-t border-border bg-background md:hidden">
           <nav className="site-container flex flex-col py-4" aria-label="Navegação para celular">
+            <a href="#aula-experimental" onClick={() => setOpen(false)} className="button-primary mb-2 w-full text-base">
+              Aula experimental grátis <ArrowUpRight className="size-5" aria-hidden="true" />
+            </a>
             {NAV_ITEMS.map((item) => (
               <a key={item.href} href={item.href} onClick={() => setOpen(false)} className="border-b border-border py-4 font-display text-2xl font-bold uppercase">
                 {item.label}

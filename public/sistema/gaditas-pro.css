@@ -245,3 +245,39 @@ tr:hover td{background:var(--ink3)}
 #gaditas-radio .radio-playlist button.atual{background:#2a0505;color:#fff;font-weight:700}
 #gaditas-radio .radio-playlist .num{color:#ff5a5a;font-weight:800}
 @media(max-width:860px){#gaditas-radio .radio-play{flex:1}#gaditas-radio .radio-vol{display:none}}
+
+/* ---------- Correção mobile 24/12/2026 — site cortando no celular ----------
+   Causa: o <nav> do cabeçalho é item flex com min-width:auto, então ele
+   assumia a largura do conteúdo do menu (1220px na home) e o
+   overflow-x:auto do .nav-menu nunca entrava. A página inteira ficava
+   com 1235px de largura num celular de 390px e o navegador afastava
+   o zoom: conteúdo ocupando só ~40% da tela à esquerda.
+   Correção: nav pode encolher (min-width:0) e, no celular, o menu
+   quebra em linhas com todos os itens visíveis — nada cortado,
+   sem rolagem horizontal da página. Desktop intacto. */
+html,body{max-width:100%;overflow-x:clip}
+header>nav{min-width:0;max-width:100%}
+.nav-menu{max-width:100%}
+.gaditas-ticker{max-width:100%;box-sizing:border-box}
+.ticker-viewport{min-width:0}
+#gaditas-radio{max-width:100%;box-sizing:border-box}
+#gaditas-radio .radio-info{min-width:0}
+img,video,iframe{max-width:100%}
+@media(max-width:860px){
+  header>nav{flex:1 1 100%;min-width:0}
+  .nav-menu{width:100%;flex-wrap:wrap;overflow-x:visible;justify-content:flex-start;padding-bottom:8px}
+  .nav-menu li{max-width:100%}
+  .nav-menu a{white-space:normal;padding:10px 10px!important}
+  #gaditas-radio .radio-info{flex:1 1 calc(100% - 30px)}
+  #gaditas-radio .radio-play{flex:1 1 auto;min-width:0}
+  #gaditas-radio .radio-lista-btn{flex:1 1 auto;min-width:0}
+  .mestre-box div{min-width:min(260px,100%)}
+  .grade-fotos{grid-template-columns:repeat(auto-fill,minmax(min(150px,100%),1fr))}
+  .super-grid{grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))}
+}
+
+@media(min-width:861px) and (max-width:1500px){
+  header>nav{flex:1 1 100%}
+  .nav-menu{justify-content:flex-start}
+  .nav-menu a{padding-inline:10px!important}
+}
