@@ -83,7 +83,7 @@ export function SiteHeader() {
           >
             <Instagram className="size-5" aria-hidden="true" />
           </a>
-          <a href={EXTERNAL_LINKS.panel} target="_blank" rel="noreferrer" className="button-secondary min-h-11 px-5 py-2 text-xs">
+          <a href={EXTERNAL_LINKS.panel} target="_blank" rel="noreferrer" className="button-secondary min-h-11 px-5 py-2 text-xs" aria-label="Painel Gaditas (nova aba)">
             Painel Gaditas <ArrowUpRight className="size-4" aria-hidden="true" />
           </a>
         </div>
@@ -121,10 +121,10 @@ export function SiteHeader() {
             >
               <Type className="size-5" aria-hidden="true" /> Texto maior {largeText ? "(ligado)" : ""}
             </button>
-            <a href={EXTERNAL_LINKS.panel} target="_blank" rel="noreferrer" className="button-primary mt-3 w-full">
+            <a href={EXTERNAL_LINKS.panel} target="_blank" rel="noreferrer" className="button-primary mt-3 w-full" aria-label="Painel Gaditas (nova aba)">
               Painel Gaditas <ArrowUpRight className="size-5" aria-hidden="true" />
             </a>
-            <a href={EXTERNAL_LINKS.instagram} target="_blank" rel="noreferrer" className="button-secondary mt-3 w-full">
+            <a href={EXTERNAL_LINKS.instagram} target="_blank" rel="noreferrer" className="button-secondary mt-3 w-full" aria-label="Seguir @gaditas_fight no Instagram (nova aba)">
               <Instagram className="size-5" aria-hidden="true" /> @gaditas_fight
             </a>
           </nav>

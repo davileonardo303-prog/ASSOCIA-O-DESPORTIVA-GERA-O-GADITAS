@@ -18,7 +18,7 @@ export function RadioPlayer() {
           <p className="mt-5 max-w-md text-base leading-relaxed text-muted-foreground">
             Energia para acompanhar a rotina da equipe. O áudio e a programação continuam no portal atual.
           </p>
-          <a href={EXTERNAL_LINKS.radio} target="_blank" rel="noreferrer" className="button-primary mt-7">
+          <a href={EXTERNAL_LINKS.radio} target="_blank" rel="noreferrer" className="button-primary mt-7" aria-label="Ouvir a Rádio Gaditas no portal atual (nova aba)">
             Ouvir no portal atual <ArrowUpRight className="size-5" aria-hidden="true" />
           </a>
         </div>

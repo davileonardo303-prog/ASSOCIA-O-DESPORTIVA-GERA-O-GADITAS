@@ -18,7 +18,7 @@ const CONTENT_LINKS = [
 
 function FooterLink({ label, href }: { label: string; href: string }) {
   return (
-    <a href={href} target="_blank" rel="noreferrer" className="group flex items-center justify-between gap-3 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground">
+    <a href={href} target="_blank" rel="noreferrer" aria-label={`${label} (nova aba)`} className="group flex items-center justify-between gap-3 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground">
       {label}
       <ArrowUpRight className="size-4 opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100" aria-hidden="true" />
     </a>
@@ -49,7 +49,7 @@ export function SiteFooter() {
         </div>
         <div>
           <h2 className="footer-heading">Siga a equipe</h2>
-          <a href={EXTERNAL_LINKS.instagram} target="_blank" rel="noreferrer" className="button-primary mt-5 w-full">
+          <a href={EXTERNAL_LINKS.instagram} target="_blank" rel="noreferrer" className="button-primary mt-5 w-full" aria-label="Seguir @gaditas_fight no Instagram (nova aba)">
             <Instagram className="size-5" aria-hidden="true" /> @gaditas_fight
           </a>
           <p className="mt-5 text-sm leading-relaxed text-muted-foreground">

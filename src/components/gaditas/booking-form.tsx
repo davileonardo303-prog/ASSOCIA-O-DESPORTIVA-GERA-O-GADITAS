@@ -119,7 +119,7 @@ export function BookingForm({ preselection }: { preselection: BookingPreselectio
           </p>
         </div>
         <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-          <a href={EXTERNAL_LINKS.instagram} target="_blank" rel="noreferrer" className="button-primary">
+          <a href={EXTERNAL_LINKS.instagram} target="_blank" rel="noreferrer" className="button-primary" aria-label="Falar com a equipe no Instagram (nova aba)">
             <Instagram className="size-5" aria-hidden="true" /> Falar com a equipe <ArrowUpRight className="size-5" aria-hidden="true" />
           </a>
           <button type="button" onClick={startAgain} className="button-secondary">

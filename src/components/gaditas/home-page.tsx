@@ -205,7 +205,7 @@ export function HomePage() {
                 <button type="button" onClick={() => goToBooking()} className="button-primary">
                   Aula Experimental Grátis <ArrowDownRight className="size-5" aria-hidden="true" />
                 </button>
-                <a href={EXTERNAL_LINKS.enrollment} target="_blank" rel="noreferrer" className="button-secondary">
+                <a href={EXTERNAL_LINKS.enrollment} target="_blank" rel="noreferrer" className="button-secondary" aria-label="Matricule-se (nova aba)">
                   Matricule-se <ArrowUpRight className="size-5" aria-hidden="true" />
                 </a>
                 <a href={EXTERNAL_LINKS.instagram} target="_blank" rel="noreferrer" className="button-secondary" aria-label="Seguir Equipe Gaditas no Instagram (nova aba)">
@@ -301,7 +301,7 @@ export function HomePage() {
                   </div>
                 ))}
               </div>
-              <a href={EXTERNAL_LINKS.history} target="_blank" rel="noreferrer" className="button-secondary mt-9">
+              <a href={EXTERNAL_LINKS.history} target="_blank" rel="noreferrer" className="button-secondary mt-9" aria-label="Conheça a história completa (nova aba)">
                 Conheça a história completa <ArrowUpRight className="size-5" aria-hidden="true" />
               </a>
             </Reveal>
@@ -358,7 +358,7 @@ export function HomePage() {
           <div className="site-container">
             <Reveal className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
               <SectionHeading eyebrow="05 / Dentro da equipe" title={<>Energia real.<br /><span className="text-primary">Rotina de tatame.</span></>} description="Imagens do acervo da Equipe Gaditas. Abra o Instagram para acompanhar as publicações oficiais." />
-              <a href={EXTERNAL_LINKS.instagram} target="_blank" rel="noreferrer" className="button-primary shrink-0 self-start lg:self-auto">
+              <a href={EXTERNAL_LINKS.instagram} target="_blank" rel="noreferrer" className="button-primary shrink-0 self-start lg:self-auto" aria-label="Seguir @gaditas_fight no Instagram (nova aba)">
                 <Instagram className="size-5" aria-hidden="true" /> Seguir @gaditas_fight <ArrowUpRight className="size-5" aria-hidden="true" />
               </a>
             </Reveal>
@@ -372,7 +372,7 @@ export function HomePage() {
                 </Reveal>
               ))}
             </div>
-            <div className="mt-8 flex justify-center"><a href={EXTERNAL_LINKS.gallery} target="_blank" rel="noreferrer" className="button-secondary">Ver galeria completa <ArrowUpRight className="size-5" aria-hidden="true" /></a></div>
+            <div className="mt-8 flex justify-center"><a href={EXTERNAL_LINKS.gallery} target="_blank" rel="noreferrer" className="button-secondary" aria-label="Ver galeria completa (nova aba)">Ver galeria completa <ArrowUpRight className="size-5" aria-hidden="true" /></a></div>
           </div>
         </section>
 
@@ -403,7 +403,7 @@ export function HomePage() {
                   <p className="mt-5 max-w-2xl text-base leading-relaxed text-primary-foreground/85">Acompanhe os registros reais da comunidade Gaditas na galeria e no Instagram oficial.</p>
                 </div>
               </div>
-              <a href={EXTERNAL_LINKS.gallery} target="_blank" rel="noreferrer" className="inline-flex min-h-13 items-center justify-center gap-3 border border-primary-foreground px-6 py-3 text-sm font-black uppercase transition-colors hover:bg-primary-foreground hover:text-primary">Conhecer a equipe <ArrowRight className="size-5" aria-hidden="true" /></a>
+              <a href={EXTERNAL_LINKS.gallery} target="_blank" rel="noreferrer" className="inline-flex min-h-13 items-center justify-center gap-3 border border-primary-foreground px-6 py-3 text-sm font-black uppercase transition-colors hover:bg-primary-foreground hover:text-primary" aria-label="Conhecer a equipe na galeria (nova aba)">Conhecer a equipe <ArrowRight className="size-5" aria-hidden="true" /></a>
             </Reveal>
           </div>
         </section>
@@ -437,7 +437,7 @@ export function HomePage() {
               <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">Uma aula experimental. Três modalidades. Uma equipe pronta para receber você.</p>
               <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
                 <button type="button" onClick={() => goToBooking()} className="button-primary">Aula Experimental Grátis <ArrowDownRight className="size-5" aria-hidden="true" /></button>
-                <a href={EXTERNAL_LINKS.enrollment} target="_blank" rel="noreferrer" className="button-secondary">Matricule-se <ArrowUpRight className="size-5" aria-hidden="true" /></a>
+                <a href={EXTERNAL_LINKS.enrollment} target="_blank" rel="noreferrer" className="button-secondary" aria-label="Matricule-se (nova aba)">Matricule-se <ArrowUpRight className="size-5" aria-hidden="true" /></a>
               </div>
             </Reveal>
           </div>
