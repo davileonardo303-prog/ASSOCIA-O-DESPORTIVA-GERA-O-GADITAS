@@ -514,3 +514,83 @@
     transform: scale(1.08);
   }
 }
+
+/* Impressão / salvar em PDF: fundo claro, texto legível e sem elementos
+   fixos (menu, botão Topo, chamada do celular) por cima do conteúdo.
+   Sem isto, o tema escuro imprimia texto claro em fundo branco e as
+   seções ainda não reveladas pela rolagem saíam invisíveis. */
+@media print {
+  :root {
+    --background: #ffffff;
+    --foreground: #111111;
+    --card: #ffffff;
+    --card-foreground: #111111;
+    --popover: #ffffff;
+    --popover-foreground: #111111;
+    --secondary: #f2f2f2;
+    --secondary-foreground: #111111;
+    --muted: #eeeeee;
+    --muted-foreground: #333333;
+    --accent: #f2f2f2;
+    --accent-foreground: #111111;
+    --border: #bbbbbb;
+    --input: #999999;
+    --paper: #ffffff;
+    --paper-foreground: #111111;
+    --paper-muted: #333333;
+    --paper-card: #ffffff;
+    --paper-line: #bbbbbb;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+
+  header,
+  .skip-link,
+  .fixed,
+  .ticker {
+    display: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  .reveal,
+  .hero-enter {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .hero-image {
+    transform: none !important;
+  }
+
+  .section-space {
+    padding-block: 2rem;
+  }
+
+  img {
+    max-width: 100% !important;
+    break-inside: avoid;
+  }
+
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+
+  a {
+    color: #111111 !important;
+    text-decoration: underline;
+  }
+}
