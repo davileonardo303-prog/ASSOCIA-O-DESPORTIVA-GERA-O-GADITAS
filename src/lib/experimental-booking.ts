@@ -52,10 +52,12 @@ export function saveBooking(draft: BookingDraft, storage: Storage = window.local
 }
 
 export function loadBooking(storage: Storage = window.localStorage): SavedBooking | null {
-  const raw = storage.getItem(BOOKING_STORAGE_KEY);
-  if (!raw) return null;
-
   try {
+    // getItem também pode lançar quando o navegador bloqueia o armazenamento:
+    // nesse caso, trata como "nenhum pré-agendamento salvo", sem quebrar a página.
+    const raw = storage.getItem(BOOKING_STORAGE_KEY);
+    if (!raw) return null;
+
     const value: unknown = JSON.parse(raw);
     if (!value || typeof value !== "object") return null;
     const candidate = value as Record<string, unknown>;
@@ -82,5 +84,9 @@ export function loadBooking(storage: Storage = window.localStorage): SavedBookin
 }
 
 export function clearBooking(storage: Storage = window.localStorage) {
-  storage.removeItem(BOOKING_STORAGE_KEY);
+  try {
+    storage.removeItem(BOOKING_STORAGE_KEY);
+  } catch {
+    // Armazenamento bloqueado: nada salvo para apagar; o formulário recomeça igual.
+  }
 }

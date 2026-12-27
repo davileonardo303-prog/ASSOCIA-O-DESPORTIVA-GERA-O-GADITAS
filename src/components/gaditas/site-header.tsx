@@ -19,18 +19,27 @@ export function SiteHeader() {
   const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const saved = window.localStorage.getItem(TEXT_SIZE_KEY) === "1";
+    // Navegador pode bloquear o armazenamento local (modo privado/cookies):
+    // sem a preferência salva, o site abre no tamanho normal, sem quebrar.
+    let saved = false;
+    try {
+      saved = window.localStorage.getItem(TEXT_SIZE_KEY) === "1";
+    } catch {
+      saved = false;
+    }
     setLargeText(saved);
     document.documentElement.style.fontSize = saved ? "112.5%" : "";
   }, []);
 
   const toggleLargeText = () => {
-    setLargeText((value) => {
-      const next = !value;
-      document.documentElement.style.fontSize = next ? "112.5%" : "";
+    const next = !largeText;
+    setLargeText(next);
+    document.documentElement.style.fontSize = next ? "112.5%" : "";
+    try {
       window.localStorage.setItem(TEXT_SIZE_KEY, next ? "1" : "0");
-      return next;
-    });
+    } catch {
+      // Sem armazenamento, o texto maior vale só nesta visita.
+    }
   };
 
   useEffect(() => {
