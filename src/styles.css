@@ -55,6 +55,11 @@
 }
 
 :root {
+  /* O site é sempre escuro: avisa o navegador para barra de rolagem,
+     campos e preenchimento automático também virem escuros, sem
+     piscar fundo claro ao abrir. A classe .dark nunca é aplicada,
+     então o aviso precisa ficar aqui. */
+  color-scheme: dark;
   --radius: 0.25rem;
   --background: oklch(0.14 0.006 25);
   --foreground: oklch(0.965 0.008 80);
@@ -521,6 +526,7 @@
    seções ainda não reveladas pela rolagem saíam invisíveis. */
 @media print {
   :root {
+    color-scheme: light;
     --background: #ffffff;
     --foreground: #111111;
     --card: #ffffff;
