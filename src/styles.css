@@ -600,3 +600,45 @@
     text-decoration: underline;
   }
 }
+
+/* Alto contraste do Windows (forced-colors): o navegador remove fundos
+   e sombras, então botão que só tinha fundo colorido (o principal, sem
+   borda) perdia o contorno e a opção escolhida no formulário ficava
+   igual às outras. Aqui tudo ganha borda/contorno nas cores do sistema
+   do usuário, sem mudar nada fora desse modo. */
+@media (forced-colors: active) {
+  :focus-visible {
+    outline: 3px solid Highlight;
+    outline-offset: 3px;
+  }
+
+  .button-primary,
+  .button-secondary,
+  .icon-button,
+  .choice-card,
+  .form-input,
+  .skip-link {
+    border: 1px solid ButtonText;
+    clip-path: none;
+  }
+
+  .button-primary {
+    background: ButtonFace;
+    color: ButtonText;
+  }
+
+  .choice-card-selected {
+    outline: 3px solid Highlight;
+    outline-offset: -3px;
+  }
+
+  .section-eyebrow::before,
+  .nav-link::after,
+  .equalizer > span {
+    background: CanvasText;
+  }
+
+  .equalizer.is-playing > span {
+    background: Highlight;
+  }
+}
