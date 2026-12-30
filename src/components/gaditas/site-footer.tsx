@@ -18,7 +18,9 @@ const CONTENT_LINKS = [
 
 function FooterLink({ label, href }: { label: string; href: string }) {
   return (
-    <a href={href} target="_blank" rel="noreferrer" aria-label={`${label} (nova aba)`} className="group flex items-center justify-between gap-3 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground">
+    // min-h-11 = 44px de altura mínima: área de toque segura no celular.
+    // Antes era py-2 com texto pequeno (~36px) e era fácil tocar no link errado.
+    <a href={href} target="_blank" rel="noreferrer" aria-label={`${label} (nova aba)`} className="group flex min-h-11 items-center justify-between gap-3 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground">
       {label}
       <ArrowUpRight className="size-4 opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100" aria-hidden="true" />
     </a>
