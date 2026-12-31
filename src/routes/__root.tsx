@@ -100,7 +100,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     // twitter:image here: every page without its own would inherit the root's preview image.
     meta: [
       { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
+      // viewport-fit=cover: libera env(safe-area-inset-*) no iPhone com notch,
+      // para o botão fixo do celular não ficar sobre a barrinha inferior.
+      { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
       { title: "Equipe Gaditas - CT de Elite" },
       { name: "description", content: "Muay Thai, Luta Livre e MMA no Rio de Janeiro. Unidades em Campo Grande, Bangu e Seropédica." },
       { name: "author", content: "Equipe Gaditas" },

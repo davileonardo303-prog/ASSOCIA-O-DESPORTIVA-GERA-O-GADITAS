@@ -103,7 +103,7 @@ function BackToTop() {
         })
       }
       aria-label="Voltar ao topo da página"
-      className="fixed right-3 bottom-24 z-40 inline-flex min-h-12 items-center gap-2 border border-border bg-background/95 px-4 py-3 text-sm font-black uppercase shadow-2xl backdrop-blur-sm transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary md:right-6 md:bottom-6"
+      className="fixed right-3 bottom-[calc(6rem+env(safe-area-inset-bottom))] z-40 inline-flex min-h-12 items-center gap-2 border border-border bg-background/95 px-4 py-3 text-sm font-black uppercase shadow-2xl backdrop-blur-sm transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary md:right-6 md:bottom-6"
     >
       <ArrowUp className="size-5 text-primary" aria-hidden="true" /> Topo
     </button>
@@ -444,10 +444,11 @@ export function HomePage() {
         </section>
       </main>
       <SiteFooter />
-      <div className="fixed right-3 bottom-3 left-3 z-40 md:hidden">
+      {/* safe-area: no iPhone com notch o botão sobe acima da barrinha inferior */}
+      <div className="fixed right-3 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] left-3 z-40 md:hidden">
         <button type="button" onClick={() => goToBooking()} className="button-primary w-full shadow-2xl">Aula Experimental Grátis <ArrowDownRight className="size-5" aria-hidden="true" /></button>
       </div>
-      <div className="h-20 md:hidden" aria-hidden="true" />
+      <div className="h-[calc(5rem+env(safe-area-inset-bottom))] md:hidden" aria-hidden="true" />
       <BackToTop />
     </>
   );
