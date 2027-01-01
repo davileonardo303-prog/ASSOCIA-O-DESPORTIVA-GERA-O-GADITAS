@@ -97,10 +97,13 @@ export function SiteHeader() {
           </a>
         </div>
 
+        {/* Menu até xl: os links do topo só aparecem em xl (hidden xl:flex).
+            Com md:hidden, tablet e notebook pequeno (768–1280px) ficavam
+            sem links e sem botão de menu. */}
         <button
           ref={menuButtonRef}
           type="button"
-          className="icon-button md:hidden"
+          className="icon-button xl:hidden"
           aria-expanded={open}
           aria-controls="mobile-navigation"
           aria-label={open ? "Fechar menu" : "Abrir menu"}
@@ -111,8 +114,8 @@ export function SiteHeader() {
       </div>
 
       {open && (
-        <div id="mobile-navigation" className="border-t border-border bg-background md:hidden">
-          <nav className="site-container flex flex-col py-4" aria-label="Navegação para celular">
+        <div id="mobile-navigation" className="border-t border-border bg-background xl:hidden">
+          <nav className="site-container flex flex-col py-4" aria-label="Navegação do menu">
             <a href="#aula-experimental" onClick={() => setOpen(false)} className="button-primary mb-2 w-full text-base">
               Aula experimental grátis <ArrowUpRight className="size-5" aria-hidden="true" />
             </a>
