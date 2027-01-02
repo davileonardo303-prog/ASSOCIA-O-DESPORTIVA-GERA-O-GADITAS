@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Check, CheckCircle2, Instagram, MapPin, RotateCcw, Save, ShieldCheck, UserRound } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check, CheckCircle2, Copy, Instagram, MapPin, RotateCcw, Save, ShieldCheck, UserRound } from "lucide-react";
 import {
   EMPTY_BOOKING,
   MODALITIES,
@@ -29,8 +29,11 @@ export function BookingForm({ preselection }: { preselection: BookingPreselectio
   const [draft, setDraft] = useState<BookingDraft>(EMPTY_BOOKING);
   const [saved, setSaved] = useState<SavedBooking | null>(null);
   const [error, setError] = useState("");
+  const [copyStatus, setCopyStatus] = useState<"" | "copied" | "failed">("");
   const formRef = useRef<HTMLFormElement>(null);
+  const savedHeadingRef = useRef<HTMLHeadingElement>(null);
   const focusStepTitleRef = useRef(false);
+  const justSavedRef = useRef(false);
 
   // Ao avançar/voltar de passo, o foco vai para o título do novo passo:
   // quem usa teclado ou leitor de tela não fica perdido no botão "Continuar".
@@ -45,6 +48,15 @@ export function BookingForm({ preselection }: { preselection: BookingPreselectio
     if (existing) setSaved(existing);
   }, []);
 
+  // Ao salvar, o formulário sai da tela e o foco se perdia no topo da página.
+  // O foco vai para o título da confirmação — só logo após salvar, nunca ao
+  // abrir a página com um pré-agendamento já guardado neste navegador.
+  useEffect(() => {
+    if (!saved || !justSavedRef.current) return;
+    justSavedRef.current = false;
+    savedHeadingRef.current?.focus({ preventScroll: true });
+  }, [saved]);
+
   useEffect(() => {
     if (preselection.id === 0) return;
     setDraft((current) => ({
@@ -54,6 +66,7 @@ export function BookingForm({ preselection }: { preselection: BookingPreselectio
     }));
     setSaved(null);
     setError("");
+    setCopyStatus("");
     setStep(1);
   }, [preselection]);
 
@@ -83,6 +96,8 @@ export function BookingForm({ preselection }: { preselection: BookingPreselectio
     }
     try {
       const booking = saveBooking(draft);
+      justSavedRef.current = true;
+      setCopyStatus("");
       setSaved(booking);
       setError("");
     } catch {
@@ -96,6 +111,35 @@ export function BookingForm({ preselection }: { preselection: BookingPreselectio
     setDraft(EMPTY_BOOKING);
     setStep(1);
     setError("");
+    setCopyStatus("");
+  };
+
+  // Resumo pronto para colar na conversa com a equipe: a pessoa não precisa
+  // digitar nome, modalidade e unidade de novo no Instagram.
+  const copySummary = async () => {
+    if (!saved) return;
+    const summary = `Olá, Equipe Gaditas! Meu nome é ${saved.name}. Quero uma aula experimental grátis de ${saved.modality} na unidade ${saved.unit}. Podem me confirmar os próximos passos?`;
+    try {
+      await navigator.clipboard.writeText(summary);
+      setCopyStatus("copied");
+    } catch {
+      // Sem permissão de área de transferência: caminho antigo, ainda no
+      // mesmo clique da pessoa. Se também falhar, avisamos para digitar.
+      try {
+        const textarea = document.createElement("textarea");
+        textarea.value = summary;
+        textarea.setAttribute("readonly", "");
+        textarea.style.position = "fixed";
+        textarea.style.opacity = "0";
+        document.body.appendChild(textarea);
+        textarea.select();
+        const ok = document.execCommand("copy");
+        document.body.removeChild(textarea);
+        setCopyStatus(ok ? "copied" : "failed");
+      } catch {
+        setCopyStatus("failed");
+      }
+    }
   };
 
   if (saved) {
@@ -105,7 +149,7 @@ export function BookingForm({ preselection }: { preselection: BookingPreselectio
           <CheckCircle2 className="size-9" aria-hidden="true" />
         </div>
         <p className="mt-7 text-xs font-bold tracking-[0.18em] uppercase text-primary">Pré-agendamento salvo</p>
-        <h3 className="mt-3 font-display text-4xl leading-none font-black uppercase sm:text-5xl">Agora, fale com a equipe.</h3>
+        <h3 ref={savedHeadingRef} tabIndex={-1} className="mt-3 font-display text-4xl leading-none font-black uppercase outline-none sm:text-5xl">Agora, fale com a equipe.</h3>
         <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground">
           {saved.name.trim().split(" ")[0]}, estes dados estão salvos <strong className="text-foreground">somente neste navegador</strong>. Nada foi enviado automaticamente.
         </p>
@@ -118,14 +162,25 @@ export function BookingForm({ preselection }: { preselection: BookingPreselectio
             Chame <strong className="text-foreground">@gaditas_fight</strong> no Instagram e informe nome, modalidade e unidade. A equipe receberá seu pedido por lá e confirmará a aula experimental depois.
           </p>
         </div>
-        <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-          <a href={EXTERNAL_LINKS.instagram} target="_blank" rel="noreferrer" className="button-primary" aria-label="Falar com a equipe no Instagram (nova aba)">
+        <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <button type="button" onClick={copySummary} className="button-primary">
+            {copyStatus === "copied" ? <Check className="size-5" aria-hidden="true" /> : <Copy className="size-5" aria-hidden="true" />}
+            {copyStatus === "copied" ? "Resumo copiado" : "Copiar resumo"}
+          </button>
+          <a href={EXTERNAL_LINKS.instagram} target="_blank" rel="noreferrer" className="button-secondary" aria-label="Falar com a equipe no Instagram (nova aba)">
             <Instagram className="size-5" aria-hidden="true" /> Falar com a equipe <ArrowUpRight className="size-5" aria-hidden="true" />
           </a>
           <button type="button" onClick={startAgain} className="button-secondary">
             <RotateCcw className="size-5" aria-hidden="true" /> Novo pré-agendamento
           </button>
         </div>
+        <p className="mt-4 text-sm text-muted-foreground" aria-live="polite">
+          {copyStatus === "copied"
+            ? "Resumo copiado. É só colar na conversa com a equipe no Instagram."
+            : copyStatus === "failed"
+              ? "Não foi possível copiar neste navegador. Informe nome, modalidade e unidade na conversa com a equipe."
+              : "Toque em Copiar resumo e cole na conversa com a equipe — sem digitar tudo de novo."}
+        </p>
       </div>
     );
   }
