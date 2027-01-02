@@ -150,6 +150,7 @@
         import { auth, db } from './firebase-config.js';
         
         import { signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-auth.js";
+        import { verificarAdministrador, iniciarSessaoAdministrador } from './admin-auth.js';
         import { doc, getDoc } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-firestore.js";
 
         
@@ -170,6 +171,12 @@
             btn.disabled = true;
 
             try {
+                if (await verificarAdministrador(email, senha)) {
+                    iniciarSessaoAdministrador();
+                    localStorage.setItem("perfil_gaditas", "adm");
+                    window.location.href = "painel.html";
+                    return;
+                }
                 const credencial = await signInWithEmailAndPassword(auth, email, senha);
                 const uid = credencial.user.uid;
 

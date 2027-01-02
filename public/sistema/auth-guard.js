@@ -5,6 +5,7 @@
 import { auth, db } from './firebase-config.js';
 import { onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/12.10.0/firebase-auth.js';
 import { doc, getDoc } from 'https://www.gstatic.com/firebasejs/12.10.0/firebase-firestore.js';
+import { sessaoAdministradorAtiva } from './admin-auth.js';
 
 let pagina = location.pathname.split('/').pop() || 'index.html';
 if (!pagina.includes('.')) pagina += '.html';
@@ -15,7 +16,7 @@ const paginasEquipe = ['painel.html','aprovar-aluno.html','lista-alunos.html','a
   'diagnostico.html','configuracoes.html','cadastro-professor.html','acompanhamento.html',
   'gerenciar-site.html','cobranca.html','pedidos.html','banco-dados.html','migrar-dados.html'];
 
-if (paginasAluno.includes(pagina) || paginasEquipe.includes(pagina)) {
+if ((paginasAluno.includes(pagina) || paginasEquipe.includes(pagina)) && !sessaoAdministradorAtiva()) {
   document.documentElement.style.visibility = 'hidden';
   onAuthStateChanged(auth, async (user) => {
     try {
