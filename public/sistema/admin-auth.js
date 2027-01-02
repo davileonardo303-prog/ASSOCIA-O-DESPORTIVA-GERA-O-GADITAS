@@ -45,3 +45,8 @@ export function sessaoAdministradorAtiva() {
     return false;
   }
 }
+
+export function encerrarSessaoAdministrador() {
+  try { sessionStorage.removeItem(SESSION_KEY); } catch (e) {}
+  try { localStorage.removeItem('ct_professor'); localStorage.removeItem('nome_professor'); } catch (e) {}
+}

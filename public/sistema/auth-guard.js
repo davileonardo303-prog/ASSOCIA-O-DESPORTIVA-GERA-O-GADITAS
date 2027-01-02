@@ -36,3 +36,12 @@ if ((paginasAluno.includes(pagina) || paginasEquipe.includes(pagina)) && !sessao
     }
   });
 }
+
+// Sair de verdade: qualquer link/botão para login.html encerra a sessão admin.
+import { encerrarSessaoAdministrador } from './admin-auth.js';
+document.addEventListener('click', (e) => {
+  const alvo = e.target.closest('a,button');
+  if (!alvo) return;
+  const href = alvo.getAttribute && (alvo.getAttribute('href') || '');
+  if (alvo.id === 'btn-sair' || /login\.html/.test(href)) encerrarSessaoAdministrador();
+}, true);
